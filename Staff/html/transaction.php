@@ -1,6 +1,8 @@
 <?php
 $staffBackendAction = 'transaction';
 require 'staff_backend.php';
+$role = 'staff';
+$currentPage = 'Billing';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,27 +11,17 @@ require 'staff_backend.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquatica | Billing</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
     <link rel="stylesheet" href="../../Admin/css/homepage.css">
     <link rel="stylesheet" href="../css/staff.css">
     <link rel="stylesheet" href="../css/transaction.css">
+    <link rel="stylesheet" href="../../assets/css/top-navbar.css">
+    <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
 </head>
-<body>
+<body class="top-nav-page">
+    <?php require '../../global/top-navbar.php'; ?>
     <div class="dashboard">
-        <aside class="sidebar">
-            <a class="brand" href="staff.php"><span class="brand-logo">A</span><span>Aquatica</span></a>
-            <p class="menu-title">MAIN MENU</p>
-            <nav class="nav flex-column" aria-label="Main navigation">
-                <a class="nav-link" href="staff.php">Dashboard</a>
-                <a class="nav-link" href="fish-catalog.php">Fish Catalog</a>
-                <a class="nav-link" href="inventory-management.php">Inventory</a>
-                <a class="nav-link active" href="transaction.php" aria-current="page">Billing</a>
-            </nav>
-            <a class="sidebar-logout" href="../../login_page/logout.php">Logout</a>
-            <div class="sidebar-workspace"><span class="sidebar-status-dot" aria-hidden="true"></span><span><strong>Nasugbu
-                        Aquatica</strong><small>Staff workspace</small></span></div>
-        </aside>
-
         <main class="main-content staff-content transaction-content">
             <div class="staff-page-top">
                 <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="staff.php">Dashboard</a></li><li class="breadcrumb-item active" aria-current="page">Billing</li></ol></nav>

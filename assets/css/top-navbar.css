@@ -1,0 +1,102 @@
+.aquatica-navbar {
+    min-height: 72px;
+    border-bottom: 1px solid var(--brand-border);
+    background: var(--brand-surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.top-nav-page {
+    min-width: 0;
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-family: Arial, sans-serif;
+}
+
+.top-nav-page .dashboard {
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100vh - 72px);
+    overflow: visible;
+}
+
+.top-nav-page .sidebar {
+    display: none !important;
+}
+
+.top-nav-page .main-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: clamp(20px, 3.2vw, 40px);
+}
+
+.top-nav-page .main-content > .row,
+.top-nav-page .main-content section,
+.top-nav-page .main-content article {
+    min-width: 0;
+}
+
+.aquatica-navbar .navbar-brand {
+    min-height: 44px;
+    color: var(--brand-dark);
+    font-weight: 800;
+}
+
+.aquatica-brand-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.aquatica-navbar .nav-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 2px;
+    padding: 8px 12px !important;
+    border-radius: 10px;
+    color: var(--brand-muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aquatica-navbar .nav-link:hover,
+.aquatica-navbar .nav-link:focus,
+.aquatica-navbar .nav-link.active {
+    background: var(--brand-light);
+    color: var(--brand-primary-dark);
+}
+
+.aquatica-user {
+    color: var(--brand-muted);
+    font-size: 13px;
+}
+
+.aquatica-user strong {
+    color: var(--brand-dark);
+}
+
+.aquatica-logout {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--brand-primary);
+    border-radius: 10px;
+    color: var(--brand-primary-dark) !important;
+    font-weight: 700;
+}
+
+@media (max-width: 991px) {
+    .aquatica-navbar .navbar-collapse {
+        padding: 10px 0 4px;
+    }
+
+    .aquatica-navbar .nav-link,
+    .aquatica-logout {
+        width: 100%;
+        margin: 2px 0;
+    }
+}

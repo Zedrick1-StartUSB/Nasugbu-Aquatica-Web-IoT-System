@@ -1,0 +1,540 @@
+.device-header {
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.device-header h1,
+.feeder-heading h2 {
+    color: var(--brand-dark);
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -0.02em;
+}
+
+.device-header .welcome-label,
+.feeder-heading .welcome-label {
+    color: var(--brand-primary-dark);
+}
+
+.device-header .page-subtitle {
+    color: var(--brand-muted);
+}
+
+.device-status,
+.reading-status,
+.feeder-status {
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.device-status {
+    flex-wrap: wrap;
+    border-color: var(--brand-border);
+    color: var(--status-normal);
+}
+
+.device-status.status-offline {
+    border-color: var(--brand-border);
+    color: var(--status-neutral);
+}
+
+.device-status.status-offline > span {
+    background: var(--status-neutral);
+}
+
+.health-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 16px;
+}
+
+.health-strip h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--brand-dark);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.health-chip {
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid var(--brand-border);
+    border-radius: 12px;
+    background: var(--brand-surface);
+    box-shadow: var(--shadow-soft);
+    font-size: 12px;
+}
+
+.health-chip > span:first-child {
+    width: 23px;
+    height: 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 23px;
+    border-radius: 50%;
+    color: var(--brand-on-primary);
+    font-weight: 800;
+}
+
+.health-chip strong {
+    color: var(--brand-dark);
+    font-size: 12px;
+}
+
+.health-chip [data-health-label] {
+    margin-left: auto;
+    color: inherit;
+    font-weight: 700;
+    text-align: right;
+}
+
+.health-ok {
+    border-color: var(--status-normal);
+    color: var(--status-normal);
+}
+
+.health-ok > span:first-child {
+    background: var(--status-normal);
+}
+
+.health-problem {
+    border-color: var(--status-danger);
+    color: var(--status-danger);
+}
+
+.health-problem > span:first-child {
+    background: var(--status-danger);
+}
+
+.health-waiting {
+    border-color: var(--brand-border);
+    color: var(--status-neutral);
+}
+
+.health-waiting > span:first-child {
+    background: var(--status-neutral);
+}
+.monitoring-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 0 0 16px;
+    padding: 13px 15px;
+    border: 1px solid var(--status-danger);
+    border-radius: 12px;
+    background: var(--brand-surface);
+    color: var(--brand-dark);
+    box-shadow: var(--shadow-soft);
+}
+
+.monitoring-alert[hidden],
+.monitoring-toast[hidden] {
+    display: none !important;
+}
+
+.monitoring-alert-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    background: var(--status-danger);
+    color: var(--brand-on-primary);
+    font-weight: 800;
+}
+
+.monitoring-alert p {
+    flex: 1;
+    margin: 1px 0 0;
+    line-height: 1.5;
+}
+
+.monitoring-alert-dismiss {
+    min-width: 36px;
+    min-height: 36px;
+    margin: -6px -8px 0 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--brand-muted);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.monitoring-alert-dismiss:hover,
+.monitoring-alert-dismiss:focus {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+}
+
+.monitoring-toast {
+    position: fixed;
+    z-index: 1090;
+    right: 16px;
+    bottom: 16px;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 13px 16px;
+    border: 1px solid var(--status-normal);
+    border-radius: 12px;
+    background: var(--brand-surface);
+    color: var(--brand-dark);
+    box-shadow: var(--shadow-hover);
+}
+
+.monitor-card {
+    min-height: 325px;
+    border-color: var(--brand-border) !important;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.monitor-card::before {
+    background: var(--monitor-ph);
+}
+
+.humidity-card::before {
+    background: var(--monitor-humidity);
+}
+
+.temperature-card::before {
+    background: var(--monitor-temperature);
+}
+
+.monitor-icon {
+    border-radius: 14px;
+    background: var(--brand-light);
+    color: var(--brand-primary-dark);
+}
+
+.humidity-card .monitor-icon,
+.humidity-card .measurement-note-icon {
+    background: var(--brand-light);
+    color: var(--brand-secondary);
+}
+
+.temperature-card .monitor-icon,
+.temperature-card .measurement-note-icon {
+    background: var(--brand-light);
+    color: var(--monitor-temperature);
+}
+
+.reading-status {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 999px;
+}
+
+.reading-status.status-good {
+    background: var(--brand-surface);
+    color: var(--status-normal);
+}
+
+.reading-status.status-warning {
+    background: var(--brand-surface);
+    color: var(--status-warning);
+}
+
+.reading-status.status-danger {
+    background: var(--brand-surface);
+    color: var(--status-danger);
+}
+
+.reading-status.status-offline {
+    background: var(--brand-surface);
+    color: var(--status-neutral);
+}
+
+.reading-value {
+    color: var(--brand-dark);
+}
+
+.reading-value > span:last-child {
+    color: var(--brand-muted);
+}
+
+.reading-description {
+    min-height: 36px;
+    margin-bottom: 12px;
+    color: var(--brand-muted);
+}
+
+.measurement-note {
+    border-color: var(--brand-border);
+    border-radius: 12px;
+    background: var(--brand-light);
+}
+
+.measurement-note-icon {
+    border-radius: 10px;
+    background: var(--brand-surface);
+    color: var(--brand-primary-dark);
+}
+
+.measurement-note small {
+    color: var(--brand-muted);
+}
+
+.measurement-note strong {
+    color: var(--brand-dark);
+}
+
+.ph-scale-track {
+    background: linear-gradient(to right, var(--status-danger) 0%, var(--status-warning) 42%, var(--status-normal) 50%, var(--status-normal) 57%, var(--status-warning) 68%, var(--status-danger) 100%);
+}
+
+#ph-marker {
+    border-color: var(--brand-on-primary);
+    background: var(--brand-dark);
+}
+
+.reading-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--brand-muted);
+    font-size: 12px;
+}
+
+.reading-stats span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.reading-stats strong {
+    color: var(--brand-dark);
+    font-size: 13px;
+}
+
+.monitoring-charts {
+    margin: 25px 0 30px;
+}
+
+.charts-heading {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.charts-heading > div {
+    flex: 1;
+}
+
+.charts-heading h2 {
+    margin: 0;
+    color: var(--brand-dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.charts-heading p {
+    margin: 4px 0 0;
+    color: var(--brand-muted);
+    font-size: 13px;
+}
+
+.charts-heading label {
+    color: var(--brand-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#history-range {
+    width: min(190px, 42vw);
+    min-height: 44px;
+    border-color: var(--brand-border);
+    color: var(--brand-dark);
+}
+
+.chart-panel {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--brand-border);
+    border-radius: 16px;
+    background: var(--brand-surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.chart-panel h3 {
+    margin: 0 0 10px;
+    color: var(--brand-dark);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.chart-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.chart-canvas-wrap canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.feeder-section {
+    margin-top: 30px;
+}
+
+.feeder-card {
+    min-height: 0;
+    border-color: var(--brand-border) !important;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.feeder-card::before {
+    background: var(--brand-secondary);
+}
+
+.feeder-heading h2,
+.feeder-card-title {
+    color: var(--brand-dark);
+}
+
+.feeder-message {
+    color: var(--brand-muted);
+}
+
+.feeder-button {
+    border-radius: 10px;
+    background: var(--brand-secondary);
+    color: var(--brand-on-primary);
+}
+
+.feeder-button:hover,
+.feeder-button:focus {
+    background: var(--brand-dark);
+    color: var(--brand-on-primary);
+}
+
+.feeder-button:disabled {
+    background: var(--status-neutral);
+}
+
+.alarm-form .form-control {
+    min-height: 44px;
+    border-color: var(--brand-border);
+}
+
+.alarm-delete {
+    min-width: 44px;
+    min-height: 40px;
+    background: var(--brand-surface);
+    color: var(--status-danger);
+}
+
+.feeder-summary div {
+    border-color: var(--brand-border);
+    background: var(--brand-light);
+}
+
+.feeder-summary small,
+.alarm-form label {
+    color: var(--brand-muted);
+}
+
+.feeder-summary strong,
+.alarm-info strong,
+.history-info strong {
+    color: var(--brand-dark);
+}
+
+.empty-feeder,
+.alarm-info small,
+.history-info small {
+    color: var(--brand-muted);
+}
+
+.status-ready,
+.history-status {
+    background: var(--brand-surface);
+    color: var(--status-normal);
+}
+
+.status-waiting,
+.history-status.status-waiting {
+    background: var(--brand-surface);
+    color: var(--status-warning);
+}
+
+.status-offline {
+    background: var(--brand-surface);
+    color: var(--status-neutral);
+}
+
+.status-feeding,
+.source-badge {
+    background: var(--brand-light);
+    color: var(--brand-secondary);
+}
+
+.history-status.status-missed {
+    background: var(--brand-surface);
+    color: var(--status-danger);
+}
+
+@media (max-width: 767px) {
+    .device-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .health-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .health-chip {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .health-chip [data-health-label] {
+        width: 100%;
+        margin-left: 31px;
+        text-align: left;
+    }
+
+    .charts-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #history-range {
+        width: 100%;
+    }
+
+    .chart-canvas-wrap {
+        height: 220px;
+    }
+}
+
+@media (max-width: 380px) {
+    .health-chip {
+        gap: 6px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .chart-panel {
+        padding: 11px;
+    }
+
+    .chart-canvas-wrap {
+        height: 200px;
+    }
+}
