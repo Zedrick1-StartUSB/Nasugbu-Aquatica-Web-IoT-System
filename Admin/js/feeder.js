@@ -484,7 +484,7 @@
     function rgbaFromHex(hex, alpha) {
         var clean = hex.replace('#', '');
         if (clean.length !== 6) {
-            return 'rgba(22, 141, 145, ' + alpha + ')';
+            return 'rgba(37, 99, 235, ' + alpha + ')';
         }
         var red = parseInt(clean.slice(0, 2), 16);
         var green = parseInt(clean.slice(2, 4), 16);
