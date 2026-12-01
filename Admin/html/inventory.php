@@ -6,6 +6,8 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     exit('You do not have permission to access this page.');
 }
 $requiredRole = 'admin';
+$role = 'admin';
+$currentPage = 'Inventory';
 $staffBackendAction = 'inventory';
 require '../../Staff/html/staff_backend.php';
 ?>
@@ -16,34 +18,17 @@ require '../../Staff/html/staff_backend.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquatica | Inventory</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
     <link rel="stylesheet" href="../css/homepage.css">
     <link rel="stylesheet" href="../css/inventory.css">
+    <link rel="stylesheet" href="../../assets/css/top-navbar.css">
+    <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
     <script src="../../Staff/js/staff-panels.js" defer></script>
 </head>
-<body>
+<body class="top-nav-page">
+<?php require '../../global/top-navbar.php'; ?>
 <div class="dashboard">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <a class="brand" href="homepage.php">
-            <span class="brand-logo">A</span>
-            <span>Aquatica</span>
-        </a>
-        <p class="menu-title">MAIN MENU</p>
-        <nav class="nav flex-column" aria-label="Main navigation">
-            <a class="nav-link" href="homepage.php">Dashboard</a>
-            <a class="nav-link active" href="inventory.php" aria-current="page">Inventory</a>
-            <a class="nav-link" href="device.php">Device Monitoring</a>
-            <a class="nav-link" href="#accountsModal" data-bs-toggle="modal" data-bs-target="#accountsModal">Manage accounts</a>
-            <a class="nav-link create-account-nav-link" href="../../login_page/html/signup.php">Create account</a>
-        </nav>
-        <a class="sidebar-logout" href="../../login_page/logout.php">Logout</a>
-        <div class="sidebar-workspace">
-            <span class="sidebar-status-dot" aria-hidden="true"></span>
-            <span><strong>Nasugbu Aquatica</strong><small>Admin workspace</small></span>
-        </div>
-    </aside>
 
     <!-- Main Content -->
     <main class="main-content py-4">

@@ -5,6 +5,8 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     header('Location: ../../login_page/html/login.php');
     exit('You do not have permission to access this page.');
 }
+$role = 'admin';
+$currentPage = 'Dashboard';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,32 +16,16 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquatica | Dashboard</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
     <link rel="stylesheet" href="../css/homepage.css">
+    <link rel="stylesheet" href="../../assets/css/top-navbar.css">
+    <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
 </head>
 
-<body>
+<body class="top-nav-page">
+    <?php require '../../global/top-navbar.php'; ?>
     <div class="dashboard">
-        <aside class="sidebar">
-            <a class="brand" href="homepage.php">
-                <span class="brand-logo">A</span>
-                <span>Aquatica</span>
-            </a>
-
-            <p class="menu-title">MAIN MENU</p>
-            <nav class="nav flex-column" aria-label="Main navigation">
-                <a class="nav-link active" href="homepage.php">Dashboard</a>
-                <a class="nav-link" href="inventory.php">Inventory</a>
-                <a class="nav-link" href="device.php">Device Monitoring</a>
-                <a class="nav-link" href="#accountsModal" data-bs-toggle="modal" data-bs-target="#accountsModal">Manage accounts</a>
-                <a class="nav-link create-account-nav-link" href="../../login_page/html/signup.php">Create account</a>
-            </nav>
-            <a class="sidebar-logout" href="../../login_page/logout.php">Logout</a>
-            <div class="sidebar-workspace">
-                <span class="sidebar-status-dot" aria-hidden="true"></span>
-                <span><strong>Nasugbu Aquatica</strong><small>Admin workspace</small></span>
-            </div>
-        </aside>
         <main class="main-content">
             <header class="topbar">
                 <div>
@@ -73,8 +59,9 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                         <article class="summary-card">
                             <div class="stat-icon mint" aria-hidden="true">&#128167;</div>
                             <p>Tank Condition</p>
-                            <div class="stat-bottom"><strong>Normal</strong></div>
-                            <small>Based on sample water readings</small>
+                            <div class="stat-bottom"><strong>Live monitoring</strong></div>
+                            <small>View current sensor health and history</small>
+                            <a class="btn btn-sm btn-outline-success mt-2" href="device.php">Open monitoring</a>
                         </article>
                     </div>
                 </div>

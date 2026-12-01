@@ -1,11 +1,28 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-$trySensorTable = $pdo->query(
-    "SELECT created_at FROM sensor_readings ORDER BY id DESC LIMIT 1"
-);
-$latestReading = $trySensorTable->fetch();
-$online = $latestReading && strtotime($latestReading['created_at']) >= time() - 15;
+$online = false;
+try {
+    $heartbeat = $pdo->prepare(
+        'SELECT last_seen FROM device_heartbeat WHERE device_name = ? LIMIT 1'
+    );
+    $heartbeat->execute(array('ESP32'));
+    $lastHeartbeat = $heartbeat->fetchColumn();
+    if ($lastHeartbeat !== false) {
+        $online = strtotime($lastHeartbeat) >= time() - 5;
+    } else {
+        $latestReading = $pdo->query(
+            'SELECT created_at FROM sensor_readings ORDER BY id DESC LIMIT 1'
+        )->fetchColumn();
+        $online = $latestReading !== false && strtotime($latestReading) >= time() - 5;
+    }
+} catch (PDOException $error) {
+    error_log('Feeder/device status lookup failed: ' . $error->getMessage());
+    $latestReading = $pdo->query(
+        'SELECT created_at FROM sensor_readings ORDER BY id DESC LIMIT 1'
+    )->fetchColumn();
+    $online = $latestReading !== false && strtotime($latestReading) >= time() - 5;
+}
 
 $pending = $pdo->query("SELECT id FROM feeder_commands WHERE status = 'pending' LIMIT 1")->fetch();
 $sent = $pdo->query("SELECT id FROM feeder_commands WHERE status = 'sent' LIMIT 1")->fetch();

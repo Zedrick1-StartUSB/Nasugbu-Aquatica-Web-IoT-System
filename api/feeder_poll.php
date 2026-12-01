@@ -3,6 +3,16 @@ require_once __DIR__ . '/config.php';
 require_api_key();
 
 try {
+    $heartbeat = $pdo->prepare(
+        'INSERT INTO device_heartbeat (device_name, last_seen) VALUES (?, NOW())
+         ON DUPLICATE KEY UPDATE last_seen = VALUES(last_seen)'
+    );
+    $heartbeat->execute(array('ESP32'));
+} catch (PDOException $error) {
+    error_log('Device heartbeat update failed: ' . $error->getMessage());
+}
+
+try {
     $pdo->beginTransaction();
 
     $schedules = $pdo->query(
