@@ -6,15 +6,15 @@ body {
 }
 
 body.catalog-page {
-    background: var(--brand-light);
+    background: #e5f3fb;
     color: var(--brand-dark);
     font-family: Arial, sans-serif;
 }
 
 .catalog-main {
-    width: 100%;
+    width: calc(100% - 280px);
     max-width: 1320px;
-    margin: 0 auto;
+    margin: 0 0 0 280px;
     padding: clamp(20px, 4vw, 44px) clamp(16px, 3vw, 32px);
 }
 
@@ -212,6 +212,13 @@ body.catalog-page {
     .catalog-heading {
         align-items: stretch;
         flex-direction: column;
+    }
+
+    @media (max-width: 991px) {
+        .catalog-main {
+            width: 100%;
+            margin: 80px 0 0;
+        }
     }
 
     .catalog-inventory-link {

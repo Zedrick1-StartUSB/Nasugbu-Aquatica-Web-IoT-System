@@ -23,9 +23,9 @@
     font-size: 20px;
 }
 
-.inv-stat-icon.green  { background: #d1e7dd; color: #0f5132; }
+.inv-stat-icon.green  { background: #dbeafe; color: #1d4ed8; }
 .inv-stat-icon.blue   { background: #cfe2ff; color: #084298; }
-.inv-stat-icon.yellow { background: #fff3cd; color: #664d03; }
+.inv-stat-icon.yellow { background: #fef3c7; color: #475569; }
 
 .inv-stat-card p     { margin: 0 0 2px; font-size: 12px; color: #6c757d; }
 .inv-stat-card strong{ font-size: 22px; color: #212529; display: block; }
@@ -78,15 +78,15 @@
     font-size: 15px;
     flex-shrink: 0;
 }
-.chip-green  { background:#d1e7dd; color:#0f5132; }
-.chip-pink   { background:#f8d7da; color:#842029; }
-.chip-yellow { background:#fff3cd; color:#664d03; }
+.chip-green  { background:#dbeafe; color:#1d4ed8; }
+.chip-pink   { background:#e2e8f0; color:#475569; }
+.chip-yellow { background:#fef3c7; color:#475569; }
 .chip-blue   { background:#cfe2ff; color:#084298; }
 
 /* Status badges */
-.badge-available { background:#d1e7dd; color:#0f5132; }
-.badge-low       { background:#fff3cd; color:#664d03; }
-.badge-out       { background:#f8d7da; color:#842029; }
+.badge-available { background:#dbeafe; color:#1d4ed8; }
+.badge-low       { background:#fef3c7; color:#475569; }
+.badge-out       { background:#e2e8f0; color:#475569; }
 
 /* Table footer */
 .inv-table-footer {

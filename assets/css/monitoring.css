@@ -241,12 +241,12 @@
 }
 
 .reading-status.status-warning {
-    background: var(--brand-surface);
+    background: #fef3c7;
     color: var(--status-warning);
 }
 
 .reading-status.status-danger {
-    background: var(--brand-surface);
+    background: #e2e8f0;
     color: var(--status-danger);
 }
 
@@ -468,7 +468,7 @@
 
 .status-waiting,
 .history-status.status-waiting {
-    background: var(--brand-surface);
+    background: #fef3c7;
     color: var(--status-warning);
 }
 
@@ -484,7 +484,7 @@
 }
 
 .history-status.status-missed {
-    background: var(--brand-surface);
+    background: #e2e8f0;
     color: var(--status-danger);
 }
 
