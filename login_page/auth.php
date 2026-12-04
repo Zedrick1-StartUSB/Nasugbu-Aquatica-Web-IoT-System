@@ -42,17 +42,13 @@ $statement->bind_param('s', $username);
 $statement->execute();
 $users = $statement->get_result()->fetch_all(MYSQLI_ASSOC);
 $user = null;
-$needsPasswordUpgrade = false;
 
 foreach ($users as $candidateUser) {
     $storedPassword = (string) $candidateUser['password'];
-    if (password_verify($password, $storedPassword)) {
+    // Hashes are one-way: verify the input against a hash, or compare legacy plaintext.
+    // Login deliberately does not rewrite or re-hash stored passwords.
+    if (password_verify($password, $storedPassword) || $storedPassword === $password) {
         $user = $candidateUser;
-        break;
-    }
-    if (hash_equals($storedPassword, $password)) {
-        $user = $candidateUser;
-        $needsPasswordUpgrade = true;
         break;
     }
 }
@@ -60,14 +56,6 @@ foreach ($users as $candidateUser) {
 if (!$user) {
     header('Location: html/login.php?error=invalid');
     exit;
-}
-
-// Accept existing plaintext rows once, then upgrade them to password hashes.
-if ($needsPasswordUpgrade) {
-    $newHash = password_hash($password, PASSWORD_DEFAULT);
-    $upgrade = $conn->prepare('UPDATE users SET password = ? WHERE id = ?');
-    $upgrade->bind_param('si', $newHash, $user['id']);
-    $upgrade->execute();
 }
 
 session_regenerate_id(true);

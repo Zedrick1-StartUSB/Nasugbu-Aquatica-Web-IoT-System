@@ -9,6 +9,52 @@ body {
     font-family: Arial, sans-serif;
 }
 
+.table.system-data-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: #526e72;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.table.system-data-table thead th {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6eeee;
+    background: #f7fbfb;
+    color: #526e72;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table.system-data-table tbody td {
+    padding: 12px 14px;
+    border-bottom-color: #edf2f2;
+    vertical-align: middle;
+}
+
+.table.system-data-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.table.system-inventory-table {
+    min-width: 560px;
+    table-layout: fixed;
+}
+
+.table.system-inventory-table th:nth-child(1),
+.table.system-inventory-table td:nth-child(1) { width: 40%; }
+
+.table.system-inventory-table th:nth-child(2),
+.table.system-inventory-table td:nth-child(2),
+.table.system-inventory-table th:nth-child(3),
+.table.system-inventory-table td:nth-child(3),
+.table.system-inventory-table th:nth-child(4),
+.table.system-inventory-table td:nth-child(4) { width: 20%; }
+
 .dashboard {
     width: 100%;
     max-width: 100%;
@@ -23,8 +69,8 @@ body {
     bottom: 0;
     left: 0;
     padding: 28px 18px;
-    background: white;
-    border-right: 1px solid #dceced;
+    background: #102a4c;
+    border-right: 1px solid #0b1f3a;
 }
 
 .brand {
@@ -32,7 +78,7 @@ body {
     align-items: center;
     gap: 10px;
     margin-bottom: 42px;
-    color: #23434a;
+    color: #f8fafc;
     font-size: 21px;
     font-weight: bold;
     text-decoration: none;
@@ -51,7 +97,7 @@ body {
 
 .menu-title {
     margin: 0 0 12px 12px;
-    color: #91a7aa;
+    color: #a5b4c8;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -61,24 +107,24 @@ body {
     margin-bottom: 5px;
     padding: 11px 12px;
     border-radius: 8px;
-    color: #637b7f;
+    color: #d6dfeb;
 }
 
 .sidebar .nav-link:hover,
 .sidebar .nav-link.active {
-    background: #e8f7f8;
-    color: #168d91;
+    background: #1a3b65;
+    color: #fff;
 }
 
 .sidebar .create-account-nav-link {
-    color: #168d91;
+    color: #67e8d4;
     font-weight: 600;
 }
 
 .sidebar .create-account-nav-link:hover,
 .sidebar .create-account-nav-link:focus {
-    background: #e8f7f8;
-    color: #11777b;
+    background: #1a3b65;
+    color: #fff;
 }
 
 .sidebar .nav-icon {
@@ -98,9 +144,9 @@ body {
     align-items: center;
     gap: 10px;
     padding: 13px 12px;
-    border: 1px solid #e4eeee;
+    border: 1px solid #254668;
     border-radius: 10px;
-    background: #fbfdfd;
+    background: #163457;
 }
 
 .sidebar-status-dot {
@@ -117,13 +163,13 @@ body {
 }
 
 .sidebar-workspace strong {
-    color: #23434a;
+    color: #f8fafc;
     font-size: 11px;
 }
 
 .sidebar-workspace small {
     margin-top: 3px;
-    color: #91a7aa;
+    color: #a5b4c8;
     font-size: 10px;
 }
 
@@ -136,10 +182,10 @@ body {
     align-items: center;
     justify-content: center;
     padding: 9px 12px;
-    border: 1px solid #efdada;
+    border: 1px solid #68404d;
     border-radius: 8px;
-    background: #fff;
-    color: #b45a5a;
+    background: #402b3c;
+    color: #ffd0d0;
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
@@ -147,9 +193,9 @@ body {
 
 .sidebar-logout:hover,
 .sidebar-logout:focus {
-    border-color: #e7c4c4;
-    background: #fff7f7;
-    color: #9e4545;
+    border-color: #80515b;
+    background: #573544;
+    color: #fff;
 }
 
 .sidebar-note {
@@ -522,7 +568,7 @@ body {
         position: static;
         padding: 15px;
         border-right: 0;
-        border-bottom: 1px solid #dceced;
+        border-bottom: 1px solid #0b1f3a;
     }
 
     .brand {

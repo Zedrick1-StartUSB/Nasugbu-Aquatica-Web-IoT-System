@@ -83,7 +83,7 @@ require 'staff_backend.php';
                             <div class="monitor-icon" aria-hidden="true">&#176;C</div>
                             <span class="reading-status status-good"><span></span> Normal</span>
                         </div>
-                        <p class="monitor-label">Water temperature</p>
+                        <p class="monitor-label">Aquarium Temperature</p>
                         <div class="reading-value">26.4 <span>&#176;C</span></div>
                         <p class="reading-description">Current aquarium temperature</p>
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example range</small><strong>24 &ndash; 28 &#176;C</strong></span></div>
@@ -101,10 +101,10 @@ require 'staff_backend.php';
                             </div><a class="staff-link" href="transaction.php">Open transaction processing &#8594;</a>
                         </div>
                         <div class="table-responsive">
-                            <table class="table align-middle mb-0">
+                            <table class="table system-data-table align-middle mb-0">
                                 <thead>
                                     <tr>
-                                        <th scope="col">Transaction number</th>
+                                        <th scope="col">Transaction ID</th>
                                         <th scope="col">Customer</th>
                                         <th scope="col">Products bought</th>
                                         <th scope="col">Quantity</th>
@@ -116,7 +116,7 @@ require 'staff_backend.php';
                                         <?php while ($recentTransaction = $recentTransactionsResult->fetch_assoc()): ?>
                                             <?php $dashboardProducts = json_decode($recentTransaction['product_bought'], true); ?>
                                             <tr>
-                                                <td><?= htmlspecialchars((string) $recentTransaction['transaction_number'], ENT_QUOTES, 'UTF-8') ?></td>
+                                                <td><?= htmlspecialchars((string) $recentTransaction['transaction_id'], ENT_QUOTES, 'UTF-8') ?></td>
                                                 <td><?= htmlspecialchars($recentTransaction['customer'], ENT_QUOTES, 'UTF-8') ?></td>
                                                 <td>
                                                     <?php if (is_array($dashboardProducts)): ?>

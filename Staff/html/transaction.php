@@ -116,7 +116,7 @@ require 'staff_backend.php';
                         <div><dt>Mode of payment</dt><dd id="bill-payment">&#8212;</dd></div>
                     </dl>
                     <div class="table-responsive">
-                        <table class="table transaction-logs-table align-middle mb-0">
+                        <table class="table transaction-logs-table system-data-table align-middle mb-0">
                             <thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
                             <tbody id="bill-items"><tr><td colspan="3" class="text-center text-muted py-3">No items added.</td></tr></tbody>
                         </table>
@@ -137,14 +137,14 @@ require 'staff_backend.php';
                 </div>
                 <div class="modal-body">
                     <div class="table-responsive">
-                        <table class="table transaction-logs-table align-middle mb-0">
-                            <thead><tr><th scope="col">Transaction number</th><th scope="col">Customer</th><th scope="col">Products and quantities</th><th scope="col">Total quantity</th><th scope="col">Total paid</th></tr></thead>
+                        <table class="table transaction-logs-table system-data-table align-middle mb-0">
+                            <thead><tr><th scope="col">Transaction ID</th><th scope="col">Customer</th><th scope="col">Products and quantities</th><th scope="col">Total quantity</th><th scope="col">Total paid</th></tr></thead>
                             <tbody>
                                 <?php if ($transactionLogsResult !== null && $transactionLogsResult->num_rows > 0): ?>
                                     <?php while ($transactionLog = $transactionLogsResult->fetch_assoc()): ?>
                                         <?php $boughtProducts = json_decode($transactionLog['product_bought'], true); ?>
                                         <tr>
-                                            <td><?= htmlspecialchars((string) $transactionLog['transaction_number'], ENT_QUOTES, 'UTF-8') ?></td>
+                                            <td><?= htmlspecialchars((string) $transactionLog['transaction_id'], ENT_QUOTES, 'UTF-8') ?></td>
                                             <td><?= htmlspecialchars($transactionLog['customer'], ENT_QUOTES, 'UTF-8') ?></td>
                                             <td>
                                                 <?php if (is_array($boughtProducts)): ?>

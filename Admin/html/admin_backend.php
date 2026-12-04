@@ -5,7 +5,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     exit('You do not have permission to manage accounts.');
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['delete_account'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || (!isset($_POST['delete_account']) && !isset($_POST['reset_account_password']))) {
     http_response_code(405);
     exit('Unsupported request.');
 }
@@ -27,6 +27,27 @@ if ($accountId === false || $accountId === null || $accountId < 1) {
 }
 
 require '../../database_conn.php';
+
+if (isset($_POST['reset_account_password'])) {
+    $newPassword = (string) ($_POST['new_password'] ?? '');
+    $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+    if ($newPassword === '' || $newPassword !== $confirmPassword) {
+        header('Location: ' . $returnTo . '?account_error=password#accountsModal');
+        exit;
+    }
+
+    $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    $resetStatement = $conn->prepare('UPDATE users SET password = ? WHERE id = ?');
+    $resetStatement->bind_param('si', $passwordHash, $accountId);
+    if ($resetStatement->execute() && $resetStatement->affected_rows === 1) {
+        header('Location: ' . $returnTo . '?account_password_reset=1#accountsModal');
+        exit;
+    }
+
+    header('Location: ' . $returnTo . '?account_error=password#accountsModal');
+    exit;
+}
+
 $conn->begin_transaction();
 $adminAccountsResult = $conn->query("SELECT id FROM users WHERE LOWER(role) = 'admin' FOR UPDATE");
 if ($adminAccountsResult === false) {

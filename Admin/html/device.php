@@ -96,7 +96,7 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                             <div class="monitor-icon" aria-hidden="true">&#176;C</div>
                             <span class="reading-status status-good"><span></span> Normal</span>
                         </div>
-                        <p class="monitor-label">Water temperature</p>
+                        <p class="monitor-label">Aquarium Temperature</p>
                         <div class="reading-value">26.4 <span>&#176;C</span></div>
                         <p class="reading-description">Current aquarium temperature</p>
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example

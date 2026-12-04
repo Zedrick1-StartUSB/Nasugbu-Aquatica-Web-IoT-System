@@ -135,31 +135,29 @@ require '../../Staff/html/staff_backend.php';
 
             <!-- Table -->
             <div class="table-responsive">
-                <table class="table inv-table align-middle">
+                <table class="table inv-table system-data-table system-inventory-table align-middle">
                     <thead>
                         <tr>
                             <th scope="col">Product</th>
-                            <th scope="col">Type</th>
-                            <th scope="col">Total stock</th>
+                            <th scope="col">Stock quantity</th>
                             <th scope="col">Price each</th>
                             <th scope="col">Status</th>
                         </tr>
                     </thead>
                     <tbody id="inventory-rows">
                         <?php if ($inventoryResult->num_rows === 0): ?>
-                            <tr data-search-empty><td colspan="6" class="text-center text-muted py-4">No inventory items found.</td></tr>
+                            <tr data-search-empty><td colspan="4" class="text-center text-muted py-4">No inventory items found.</td></tr>
                         <?php else: ?>
                             <?php while ($item = $inventoryResult->fetch_assoc()): ?>
                                 <?php $quantity = (int) $item['quantity']; ?>
                                 <tr data-search-item>
                                     <td><?= htmlspecialchars($item['product'], ENT_QUOTES, 'UTF-8') ?></td>
-                                    <td>Fish</td>
                                     <td><?= $quantity ?></td>
                                     <td>₱<?= number_format((float) $item['cost_per_piece'], 2) ?></td>
                                     <td><?= $quantity <= 10 ? 'Low stock' : 'In stock' ?></td>
                                 </tr>
                             <?php endwhile; ?>
-                            <tr data-search-empty hidden><td colspan="6" class="text-center text-muted py-4">No matching products found.</td></tr>
+                            <tr data-search-empty hidden><td colspan="4" class="text-center text-muted py-4">No matching products found.</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -187,7 +185,7 @@ require '../../Staff/html/staff_backend.php';
                     <button class="btn btn-outline-success" type="button" id="inventory-search-btn">Search</button>
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0">
+                    <table class="table table-sm system-data-table align-middle mb-0">
                         <thead><tr><th scope="col">Product name</th><th scope="col">Quantity</th><th scope="col" class="text-end">Action</th></tr></thead>
                         <tbody id="manage-inventory-rows">
                             <?php if ($manageInventoryResult === null || $manageInventoryResult->num_rows === 0): ?>

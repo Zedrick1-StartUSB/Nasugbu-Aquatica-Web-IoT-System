@@ -51,10 +51,10 @@ require 'staff_backend.php';
                     </div>
                 </div>
                 <div class="table-responsive">
-                    <table class="table inventory-table align-middle" id="inventory-items">
+                    <table class="table inventory-table system-data-table system-inventory-table align-middle" id="inventory-items">
                         <thead>
                             <tr>
-                                <th scope="col">Product Name</th>
+                                <th scope="col">Product</th>
                                 <th scope="col">Stock quantity</th>
                                 <th scope="col">Price each</th>
                                 <th scope="col">Status</th>

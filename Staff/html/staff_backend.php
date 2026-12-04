@@ -179,7 +179,7 @@ if ($staffBackendAction === 'catalog') {
 }
 
 if ($staffBackendAction === 'dashboard') {
-    $recentTransactionsQuery = 'SELECT customer, product_bought, total_quantity, total_paid, transaction_number '
+    $recentTransactionsQuery = 'SELECT transaction_id, customer, product_bought, total_quantity, total_paid '
         . 'FROM `transaction` ORDER BY transaction_id DESC LIMIT 5';
     $recentTransactionsResult = $conn->query($recentTransactionsQuery);
 }
@@ -279,7 +279,7 @@ if ($staffBackendAction === 'transaction') {
         }
     }
 
-    $transactionLogsQuery = 'SELECT customer, product_bought, total_quantity, total_paid, transaction_number '
+    $transactionLogsQuery = 'SELECT transaction_id, customer, product_bought, total_quantity, total_paid '
         . 'FROM `transaction` ORDER BY transaction_id DESC LIMIT 20';
     $transactionLogsResult = $conn->query($transactionLogsQuery);
 }
