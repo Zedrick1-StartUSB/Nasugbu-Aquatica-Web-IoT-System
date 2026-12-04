@@ -1,0 +1,24 @@
+:root {
+    --brand-primary: #2563eb;
+    --brand-primary-dark: #1e40af;
+    --brand-secondary: #1d4ed8;
+    --brand-accent: #eab308;
+    --brand-light: #f8fafc;
+    --brand-surface: #ffffff;
+    --brand-dark: #111827;
+    --brand-muted: #64748b;
+    --brand-border: #cbd5e1;
+    --brand-warm-light: #eff6ff;
+    --brand-warm-mid: #e2e8f0;
+    --brand-primary-soft: rgba(37, 99, 235, 0.16);
+    --brand-on-primary: #ffffff;
+    --status-normal: #2563eb;
+    --status-warning: #475569;
+    --status-danger: #475569;
+    --status-neutral: #64748b;
+    --shadow-soft: 0 10px 30px rgba(23, 33, 43, 0.08);
+    --shadow-hover: 0 14px 34px rgba(23, 33, 43, 0.12);
+    --monitor-ph: #2563eb;
+    --monitor-humidity: #3b82f6;
+    --monitor-temperature: #eab308;
+}

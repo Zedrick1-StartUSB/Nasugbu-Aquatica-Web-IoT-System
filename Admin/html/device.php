@@ -5,6 +5,8 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     header('Location: ../../login_page/html/login.php');
     exit('You do not have permission to access this page.');
 }
+$role = 'admin';
+$currentPage = 'Device Monitoring';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,34 +15,20 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquatica | Device Monitoring</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/homepage.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/top-navbar.css">
     <link rel="stylesheet" href="../css/device.css">
+    <link rel="stylesheet" href="../../assets/css/monitoring.css">
+    <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
+    <script src="../../assets/js/chart-loader.js" defer></script>
+    <script src="../js/feeder.js?v=20261201" defer></script>
 </head>
-<body>
+<body class="top-nav-page">
+    <?php require '../../global/top-navbar.php'; ?>
     <div class="dashboard">
-        <aside class="sidebar">
-            <a class="brand" href="homepage.php">
-                <span class="brand-logo">A</span>
-                <span>Aquatica</span>
-            </a>
-
-            <p class="menu-title">MAIN MENU</p>
-            <nav class="nav flex-column" aria-label="Main navigation">
-                <a class="nav-link" href="homepage.php">Dashboard</a>
-                <a class="nav-link" href="inventory.php">Inventory</a>
-                <a class="nav-link active" href="device.php" aria-current="page">Device Monitoring</a>
-                <a class="nav-link" href="#accountsModal" data-bs-toggle="modal" data-bs-target="#accountsModal">Manage accounts</a>
-                <a class="nav-link create-account-nav-link" href="../../login_page/html/signup.php">Create account</a>
-            </nav>
-            <a class="sidebar-logout" href="../../login_page/logout.php">Logout</a>
-            <div class="sidebar-workspace">
-                <span class="sidebar-status-dot" aria-hidden="true"></span>
-                <span><strong>Nasugbu Aquatica</strong><small>Admin workspace</small></span>
-            </div>
-        </aside>
-
         <main class="main-content device-content">
+<<<<<<< HEAD
             <div class="device-breadcrumb d-flex align-items-center justify-content-between">
                 <nav aria-label="Breadcrumb">
                     <ol class="breadcrumb mb-0">
@@ -104,8 +92,11 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
                     </article>
                 </div>
             </section>
+=======
+            <?php require '../../global/monitoring-panel.php'; ?>
+>>>>>>> a27fa58722c018d71a364b327cbbe896fe500d9b
         </main>
     </div>
-<?php require 'manage-accounts.php'; ?>
+    <?php require 'manage-accounts.php'; ?>
 </body>
 </html>

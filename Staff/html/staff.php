@@ -1,6 +1,8 @@
 <?php
 $staffBackendAction = 'dashboard';
 require 'staff_backend.php';
+$role = 'staff';
+$currentPage = 'Dashboard';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -9,12 +11,21 @@ require 'staff_backend.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aquatica | Staff Dashboard</title>
     <link rel="stylesheet" href="../../bootstrap_template/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../Admin/css/homepage.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/top-navbar.css">
     <link rel="stylesheet" href="../../Admin/css/device.css">
     <link rel="stylesheet" href="../css/staff.css">
+    <link rel="stylesheet" href="../../assets/css/monitoring.css">
+    <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
+    <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
+    <script src="../../assets/js/chart-loader.js" defer></script>
+    <script src="../../Admin/js/feeder.js?v=20261201" defer></script>
 </head>
-<body class="staff-dashboard-page">
+<body class="top-nav-page">
+    <?php require '../../global/top-navbar.php'; ?>
+
     <div class="dashboard">
+<<<<<<< HEAD
         <aside class="sidebar">
             <a class="brand" href="staff.php"><span class="brand-logo">A</span><span>Aquatica</span></a>
             <p class="menu-title">MAIN MENU</p>
@@ -89,16 +100,22 @@ require 'staff_backend.php';
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example range</small><strong>24 &ndash; 28 &#176;C</strong></span></div>
                     </article>
                 </div>
+=======
+        <main class="main-content staff-content">
+            <section id="live-monitoring" aria-label="Live monitoring">
+                <?php require '../../global/monitoring-panel.php'; ?>
+>>>>>>> a27fa58722c018d71a364b327cbbe896fe500d9b
             </section>
-    
-            <section class="row g-3 mt-1" aria-label="Recent transactions">
+
+            <section class="row g-3 mt-4" aria-label="Recent transactions">
                 <div class="col-12">
                     <div class="staff-panel">
                         <div class="staff-panel-heading">
                             <div>
                                 <h2>Recent transactions</h2>
                                 <p>Latest activity recorded by the team</p>
-                            </div><a class="staff-link" href="transaction.php">Open transaction processing &#8594;</a>
+                            </div>
+                            <a class="staff-link" href="transaction.php">Open transaction processing</a>
                         </div>
                         <div class="table-responsive">
                             <table class="table system-data-table align-middle mb-0">
@@ -148,4 +165,3 @@ require 'staff_backend.php';
     </div>
 </body>
 </html>
-
