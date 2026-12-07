@@ -5,6 +5,20 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     header('Location: ../../login_page/html/login.php');
     exit('You do not have permission to access this page.');
 }
+require '../../database_conn.php';
+$salesTotalsResult = $conn->query(
+    'SELECT '
+    . 'COALESCE(SUM(CASE WHEN created_at >= DATE_FORMAT(CURDATE(), \'%Y-%m-01\') '
+    . 'AND created_at < DATE_ADD(DATE_FORMAT(CURDATE(), \'%Y-%m-01\'), INTERVAL 1 MONTH) '
+    . 'THEN total_paid ELSE 0 END), 0) AS monthly_total, '
+    . 'COALESCE(SUM(CASE WHEN created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) '
+    . 'AND created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY) '
+    . 'THEN total_paid ELSE 0 END), 0) AS weekly_total, '
+    . 'COALESCE(SUM(CASE WHEN created_at >= CURDATE() AND created_at < DATE_ADD(CURDATE(), INTERVAL 1 DAY) '
+    . 'THEN total_paid ELSE 0 END), 0) AS today_total '
+    . 'FROM `transaction` WHERE created_at IS NOT NULL'
+);
+$salesTotals = $salesTotalsResult->fetch_assoc();
 $role = 'admin';
 $currentPage = 'Dashboard';
 ?>
@@ -139,6 +153,33 @@ $currentPage = 'Dashboard';
                     </section>
                 </div>
             </div>
+
+            <section class="row g-3 mt-3" aria-label="Sales totals">
+                <div class="col-12 col-md-4">
+                    <article class="summary-card">
+                        <div class="stat-icon yellow" aria-hidden="true">&#128197;</div>
+                        <p>Total Monthly Sales</p>
+                        <div class="stat-bottom"><strong>&#8369;<?= number_format((float) $salesTotals['monthly_total'], 2) ?></strong></div>
+                        <small>Sales recorded this month</small>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4">
+                    <article class="summary-card">
+                        <div class="stat-icon blue" aria-hidden="true">&#128200;</div>
+                        <p>Weekly Sales</p>
+                        <div class="stat-bottom"><strong>&#8369;<?= number_format((float) $salesTotals['weekly_total'], 2) ?></strong></div>
+                        <small>Sales over the past 7 days</small>
+                    </article>
+                </div>
+                <div class="col-12 col-md-4">
+                    <article class="summary-card">
+                        <div class="stat-icon mint" aria-hidden="true">&#8364;</div>
+                        <p>Today Sales</p>
+                        <div class="stat-bottom"><strong>&#8369;<?= number_format((float) $salesTotals['today_total'], 2) ?></strong></div>
+                        <small>Sales recorded today</small>
+                    </article>
+                </div>
+            </section>
         </main>
     </div>
 <?php require 'manage-accounts.php'; ?>

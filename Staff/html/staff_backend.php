@@ -102,11 +102,12 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
 if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_item'])) {
     $product = trim((string) ($_POST['product'] ?? ''));
     $quantity = filter_var($_POST['quantity'] ?? null, FILTER_VALIDATE_INT);
+    $measurement = (string) ($_POST['measurement'] ?? '');
     $price = filter_var($_POST['cost_per_piece'] ?? null, FILTER_VALIDATE_FLOAT);
     $productImage = '';
 
-    if ($product === '' || $quantity === false || $quantity < 0 || $price === false || $price < 0) {
-        $inventoryError = 'Enter a product name, a valid stock quantity, and a price of zero or more.';
+    if ($product === '' || $quantity === false || $quantity < 0 || !in_array($measurement, ['piece/s', 'packs', 'bundle'], true) || $price === false || $price < 0) {
+        $inventoryError = 'Enter a product name, valid stock quantity and measurement, and a price of zero or more.';
     } else {
         $imageFile = $_FILES['image'] ?? null;
         if ($imageFile !== null && $imageFile['error'] !== UPLOAD_ERR_NO_FILE) {
@@ -130,9 +131,9 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
 
         if ($inventoryError === '') {
             try {
-                $insertQuery = 'INSERT INTO inventory_management (product, cost_per_piece, quantity, product_image) VALUES (?, ?, ?, ?)';
+                $insertQuery = 'INSERT INTO inventory_management (product, cost_per_piece, quantity, measurement, product_image) VALUES (?, ?, ?, ?, ?)';
                 $insertStatement = $conn->prepare($insertQuery);
-                $insertStatement->bind_param('sdis', $product, $price, $quantity, $productImage);
+                $insertStatement->bind_param('sdiss', $product, $price, $quantity, $measurement, $productImage);
                 $insertStatement->execute();
                 header('Location: inventory.php?added=1');
                 exit;
@@ -252,11 +253,11 @@ if ($staffBackendAction === 'transaction') {
                 $productBought = json_encode($productBoughtDictionary, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
                 $totalQuantityForDatabase = (string) $totalQuantity;
                 if ($transactionNumberValue === null) {
-                    $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number) VALUES (?, ?, ?, ?, NULL)';
+                    $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number, created_at) VALUES (?, ?, ?, ?, NULL, NOW())';
                     $insertStatement = $conn->prepare($insertQuery);
                     $insertStatement->bind_param('sssi', $buyerName, $productBought, $totalQuantityForDatabase, $totalPaid);
                 } else {
-                    $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number) VALUES (?, ?, ?, ?, ?)';
+                    $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number, created_at) VALUES (?, ?, ?, ?, ?, NOW())';
                     $insertStatement = $conn->prepare($insertQuery);
                     $insertStatement->bind_param('sssii', $buyerName, $productBought, $totalQuantityForDatabase, $totalPaid, $transactionNumberValue);
                 }

@@ -299,6 +299,7 @@
             var statusElement = document.getElementById(config.statusId);
             var valueElement = document.getElementById(config.valueId);
             var updatedElement = document.getElementById(config.updatedId);
+            var conditionElement = document.getElementById(metric + '-condition');
             var localComponent = metric === 'ph' ? componentStates.ph_sensor : componentStates.dht11;
             var isNoData = value === null || (localComponent === 'no_data' && age === null);
 
@@ -320,6 +321,21 @@
                     : ((deviceOffline || localComponent === 'stale' || localComponent === 'offline')
                         ? 'Last reading ' + ageLabel(age)
                         : 'Updated ' + ageLabel(age));
+            }
+            if (conditionElement) {
+                if (deviceOffline || isNoData || localComponent === 'stale' || localComponent === 'offline') {
+                    conditionElement.textContent = 'Waiting for data';
+                    conditionElement.className = 'monitor-text-container';
+                } else if (value < config.safe[0]) {
+                    conditionElement.textContent = 'Warning';
+                    conditionElement.className = 'monitor-text-container bg-danger';
+                } else if (value > config.safe[1]) {
+                    conditionElement.textContent = 'Too much';
+                    conditionElement.className = 'monitor-text-container bg-warning text-dark';
+                } else {
+                    conditionElement.textContent = 'Good';
+                    conditionElement.className = 'monitor-text-container bg-success';
+                }
             }
             if (metric === 'ph' && value !== null) {
                 var marker = document.getElementById('ph-marker');
@@ -636,7 +652,7 @@
     }
 
     function loadHistory() {
-        if (document.hidden || !window.Chart) {
+        if (document.hidden || !window.Chart || !document.getElementById('ph-chart')) {
             return Promise.resolve();
         }
         if (historyPromise) {
@@ -861,12 +877,15 @@
             });
     }
 
-    alertDismiss.addEventListener('click', function () {
-        dismissedAlertKey = currentAlertKey;
-        alertBanner.hidden = true;
-    });
+    if (alertDismiss) {
+        alertDismiss.addEventListener('click', function () {
+            dismissedAlertKey = currentAlertKey;
+            alertBanner.hidden = true;
+        });
+    }
 
-    feedButton.addEventListener('click', function () {
+    if (feedButton) {
+        feedButton.addEventListener('click', function () {
         if (!window.confirm('Feed the fish now?')) {
             return;
         }
@@ -883,9 +902,11 @@
                 showMessage(error.message, true);
                 pollFeederStatus();
             });
-    });
+        });
+    }
 
-    alarmForm.addEventListener('submit', function (event) {
+    if (alarmForm) {
+        alarmForm.addEventListener('submit', function (event) {
         event.preventDefault();
         var data = new FormData(alarmForm);
         data.append('action', 'add');
@@ -903,20 +924,23 @@
                 showMessage(error.message, true);
                 refreshAfterAlarmChange();
             });
-    });
-
-    rangeSelect.addEventListener('change', function () {
-        currentRange = rangeSelect.value;
-        destroyCharts();
-        window.clearTimeout(chartTimer);
-        chartTimer = null;
-        loadHistory().then(function () {
-            scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
-        }).catch(function (error) {
-            showToast(error.message || 'Sensor history is unavailable.');
-            scheduleChartPoll(5000);
         });
-    });
+    }
+
+    if (rangeSelect) {
+        rangeSelect.addEventListener('change', function () {
+            currentRange = rangeSelect.value;
+            destroyCharts();
+            window.clearTimeout(chartTimer);
+            chartTimer = null;
+            loadHistory().then(function () {
+                scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
+            }).catch(function (error) {
+                showToast(error.message || 'Sensor history is unavailable.');
+                scheduleChartPoll(5000);
+            });
+        });
+    }
 
     document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
@@ -931,22 +955,32 @@
             return;
         }
         pollSensors();
-        loadHistory().catch(function (error) {
-            showToast(error.message || 'Sensor history is unavailable.');
-        }).finally(function () {
-            scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
-        });
-        pollFeederStatus();
-        loadSchedules().finally(scheduleAlarmRefresh);
+        if (document.getElementById('ph-chart')) {
+            loadHistory().catch(function (error) {
+                showToast(error.message || 'Sensor history is unavailable.');
+            }).finally(function () {
+                scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
+            });
+        }
+        if (feedButton) {
+            pollFeederStatus();
+            loadSchedules().finally(scheduleAlarmRefresh);
+        }
     });
 
     document.addEventListener('aquatica:chart-ready', function () {
+        if (!document.getElementById('ph-chart')) {
+            return;
+        }
         destroyCharts();
         loadHistory().catch(function (error) {
             showToast(error.message || 'Sensor history is unavailable.');
         });
     });
     document.addEventListener('aquatica:chart-error', function () {
+        if (!document.getElementById('ph-chart')) {
+            return;
+        }
         showToast('Charts could not load. Check the local Chart.js file or internet connection.');
     });
 
@@ -958,13 +992,15 @@
     });
 
     pollSensors();
-    loadHistory().then(function (data) {
-        return data;
-    }).catch(function (error) {
-        showToast(error.message || 'Sensor history is unavailable.');
-    }).finally(function () {
-        scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
-    });
-    pollFeederStatus();
-    loadSchedules().finally(scheduleAlarmRefresh);
+    if (document.getElementById('ph-chart')) {
+        loadHistory().catch(function (error) {
+            showToast(error.message || 'Sensor history is unavailable.');
+        }).finally(function () {
+            scheduleChartPoll(currentRange === '5m' || currentRange === '1h' ? 5000 : 30000);
+        });
+    }
+    if (feedButton) {
+        pollFeederStatus();
+        loadSchedules().finally(scheduleAlarmRefresh);
+    }
 }());

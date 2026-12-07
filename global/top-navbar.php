@@ -13,7 +13,7 @@ $navbarLinks = $navbarRole === 'admin'
     ]
     : [
         ['Dashboard', 'staff.php', 'page'],
-        ['Live monitoring', 'staff.php#live-monitoring', 'page'],
+        ['Live monitoring', 'device-monitoring.php', 'page'],
         ['Fish Catalog', 'fish-catalog.php', 'page'],
         ['Inventory', 'inventory-management.php', 'page'],
         ['Billing', 'transaction.php', 'page'],

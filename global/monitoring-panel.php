@@ -36,14 +36,7 @@
             <p class="monitor-label">Water pH</p>
             <div class="reading-value"><span id="ph-value">--</span> <span>pH</span></div>
             <p class="reading-description">Current water acidity · <span id="ph-updated">Waiting for data</span></p>
-            <div class="ph-scale" aria-label="pH scale from 0 to 14">
-                <div class="ph-scale-track"><span id="ph-marker"></span></div>
-                <div class="ph-scale-labels"><span>0</span><span>7</span><span>14</span></div>
-            </div>
-            <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">↔</span><span><small>Safe range</small><strong>6.5–8.0 pH</strong></span></div>
-            <div class="reading-stats" aria-label="pH statistics for selected range">
-                <span>Min <strong id="ph-min">--</strong></span><span>Avg <strong id="ph-avg">--</strong></span><span>Max <strong id="ph-max">--</strong></span>
-            </div>
+            <div class="monitor-text-container" id="ph-condition" aria-live="polite">Waiting for data</div>
         </article>
     </div>
     <div class="col-12 col-md-4">
@@ -55,10 +48,7 @@
             <p class="monitor-label">Humidity</p>
             <div class="reading-value"><span id="humidity-reading">--</span> <span>%</span></div>
             <p class="reading-description">Ambient air · <span id="humidity-updated">Waiting for data</span></p>
-            <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">↔</span><span><small>Safe range</small><strong>40–70%</strong></span></div>
-            <div class="reading-stats" aria-label="Humidity statistics for selected range">
-                <span>Min <strong id="humidity-min">--</strong></span><span>Avg <strong id="humidity-avg">--</strong></span><span>Max <strong id="humidity-max">--</strong></span>
-            </div>
+            <div class="monitor-text-container" id="humidity-condition" aria-live="polite">Waiting for data</div>
         </article>
     </div>
     <div class="col-12 col-md-4">
@@ -70,10 +60,7 @@
             <p class="monitor-label">Water temperature</p>
             <div class="reading-value"><span id="temperature-reading">--</span> <span>°C</span></div>
             <p class="reading-description">Current aquarium temperature · <span id="temperature-updated">Waiting for data</span></p>
-            <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">↔</span><span><small>Safe range</small><strong>24–28 °C</strong></span></div>
-            <div class="reading-stats" aria-label="Temperature statistics for selected range">
-                <span>Min <strong id="temperature-min">--</strong></span><span>Avg <strong id="temperature-avg">--</strong></span><span>Max <strong id="temperature-max">--</strong></span>
-            </div>
+            <div class="monitor-text-container" id="temperature-condition" aria-live="polite">Waiting for data</div>
         </article>
     </div>
 </section>
@@ -113,6 +100,7 @@
     </div>
 </section>
 
+<?php if (!isset($showFeederControls) || $showFeederControls): ?>
 <section class="feeder-section" aria-labelledby="feeder-title">
     <div class="feeder-heading">
         <div>
@@ -168,3 +156,4 @@
         </div>
     </div>
 </section>
+<?php endif; ?>

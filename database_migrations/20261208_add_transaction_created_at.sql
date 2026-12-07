@@ -1,0 +1,2 @@
+ALTER TABLE `transaction`
+    ADD COLUMN `created_at` DATETIME NULL DEFAULT NULL;

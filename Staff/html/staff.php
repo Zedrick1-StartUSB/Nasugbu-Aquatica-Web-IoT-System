@@ -19,7 +19,7 @@ $currentPage = 'Dashboard';
     <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
     <script src="../../assets/js/chart-loader.js" defer></script>
-    <script src="../../Admin/js/feeder.js?v=20261201" defer></script>
+    <script src="../../Admin/js/feeder.js?v=20261208" defer></script>
 </head>
 <body class="top-nav-page">
     <?php require '../../global/top-navbar.php'; ?>
@@ -40,15 +40,6 @@ $currentPage = 'Dashboard';
         </aside>
     
         <main class="main-content staff-content staff-dashboard-content">
-            <div class="staff-page-top">
-                <nav aria-label="Breadcrumb">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-                    </ol>
-                </nav>
-                <span class="staff-location"><span aria-hidden="true"></span>Nasugbu Aquatica</span>
-            </div>
-    
             <header class="staff-heading">
                 <div>
                     <p class="welcome-label">STAFF WORKSPACE</p>
@@ -60,43 +51,41 @@ $currentPage = 'Dashboard';
     
             <section class="row g-3 g-xl-4 monitoring-cards" aria-label="Water and room measurements">
                 <div class="col-12 col-md-4">
-                    <article class="monitor-card ph-card card border-0 h-100">
+                    <article class="monitor-card ph-card card border-0 h-100" id="ph-card">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">pH</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-offline" id="ph-status">&mdash; No data</span>
                         </div>
                         <p class="monitor-label">Water pH</p>
-                        <div class="reading-value">7.2 <span>pH</span></div>
-                        <p class="reading-description">Water acidity level</p>
-                        <div class="measurement-note"><span class="measurement-note-icon"
-                                aria-hidden="true">&#8596;</span><span><small>Reference range</small><strong>6.5 &ndash; 8.0 pH</strong></span>
-                        </div>
+                        <div class="reading-value"><span id="ph-value">--</span> <span>pH</span></div>
+                        <p class="reading-description">Current water acidity &middot; <span id="ph-updated">Waiting for data</span></p>
+                        <div class="monitor-text-container" id="ph-condition" aria-live="polite">Waiting for data</div>
                     </article>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <article class="monitor-card humidity-card card border-0 h-100">
+                    <article class="monitor-card humidity-card card border-0 h-100" id="humidity-card">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">%</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-offline" id="humidity-status">&mdash; No data</span>
                         </div>
                         <p class="monitor-label">Humidity</p>
-                        <div class="reading-value">62 <span>%</span></div>
-                        <p class="reading-description">Air humidity near the aquarium</p>
-                        <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#9678;</span><span><small>Reading type</small><strong>Ambient air</strong></span></div>
+                        <div class="reading-value"><span id="humidity-reading">--</span> <span>%</span></div>
+                        <p class="reading-description">Ambient air &middot; <span id="humidity-updated">Waiting for data</span></p>
+                        <div class="monitor-text-container" id="humidity-condition" aria-live="polite">Waiting for data</div>
                     </article>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <article class="monitor-card temperature-card card border-0 h-100">
+                    <article class="monitor-card temperature-card card border-0 h-100" id="temperature-card">
                         <div class="monitor-top">
                             <div class="monitor-icon" aria-hidden="true">&#176;C</div>
-                            <span class="reading-status status-good"><span></span> Normal</span>
+                            <span class="reading-status status-offline" id="temperature-status">&mdash; No data</span>
                         </div>
-                        <p class="monitor-label">Aquarium Temperature</p>
-                        <div class="reading-value">26.4 <span>&#176;C</span></div>
-                        <p class="reading-description">Current aquarium temperature</p>
-                        <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example range</small><strong>24 &ndash; 28 &#176;C</strong></span></div>
+                        <p class="monitor-label">Water temperature</p>
+                        <div class="reading-value"><span id="temperature-reading">--</span> <span>&#176;C</span></div>
+                        <p class="reading-description">Current aquarium temperature &middot; <span id="temperature-updated">Waiting for data</span></p>
+                        <div class="monitor-text-container" id="temperature-condition" aria-live="polite">Waiting for data</div>
                     </article>
                 </div>
             </section>

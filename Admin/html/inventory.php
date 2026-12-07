@@ -244,9 +244,9 @@ require '../../Staff/html/staff_backend.php';
                         </div>
                     </div>
                     <div class="mt-3">
-                        <label for="edit-item-image" class="form-label small fw-semibold">Change product image <span class="text-muted fw-normal">(optional)</span></label>
+                        <label for="edit-item-image" class="form-label small fw-semibold">Choose product image <span class="text-muted fw-normal">(optional)</span></label>
                         <input type="file" class="form-control" id="edit-item-image" name="image" accept="image/*">
-                        <div class="form-text">Leave blank to keep the current image.</div>
+                        <div class="form-text">Choose a file only to replace the current image. Leave blank to keep it.</div>
                     </div>
                 </div>
                 <div class="modal-footer border-top">
@@ -277,12 +277,20 @@ require '../../Staff/html/staff_backend.php';
                             placeholder="Enter fish name" required>
                     </div>
                     <div class="row g-3">
-                        <div class="col-sm-6">
+                        <div class="col-sm-4">
                             <label for="new-item-stock" class="form-label small fw-semibold">Stock quantity</label>
                             <input type="number" class="form-control" id="new-item-stock"
                                 name="quantity" min="0" step="1" placeholder="0" required>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-4">
+                            <label for="new-item-measurement" class="form-label small fw-semibold">Measurement</label>
+                            <select class="form-select" id="new-item-measurement" name="measurement" required>
+                                <option value="piece/s">piece/s</option>
+                                <option value="packs">packs</option>
+                                <option value="bundle">bundle</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
                             <label for="new-item-price" class="form-label small fw-semibold">Price each</label>
                             <div class="input-group">
                                 <span class="input-group-text">&#8369;</span>
@@ -354,6 +362,8 @@ document.querySelectorAll('[data-edit-inventory]').forEach(function (button) {
         document.getElementById('edit-item-stock').value = button.dataset.quantity;
         document.getElementById('edit-item-measurement').value = button.dataset.measurement;
         document.getElementById('edit-item-price').value = button.dataset.price;
+        const imageInput = document.getElementById('edit-item-image');
+        imageInput.value = '';
 
         const manageModal = document.getElementById('inventory-modal');
         manageModal.addEventListener('hidden.bs.modal', function showUpdateModal() {

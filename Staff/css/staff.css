@@ -814,7 +814,7 @@
 
     .staff-dashboard-content .monitor-card {
         min-height: 0;
-        height: clamp(190px, 22vh, 220px) !important;
+        height: clamp(225px, 27vh, 250px) !important;
         padding: 14px 16px 20px;
     }
 
@@ -822,8 +822,8 @@
     .staff-dashboard-content .monitor-icon { width: 38px; height: 38px; }
     .staff-dashboard-content .reading-status { padding: 4px 7px; }
     .staff-dashboard-content .reading-value { font-size: clamp(25px, 2vw, 32px); }
-    .staff-dashboard-content .reading-description { margin-bottom: 4px; }
-    .staff-dashboard-content .measurement-note { min-height: 36px; padding: 4px 7px; }
+    .staff-dashboard-content .reading-description { min-height: 30px; margin-bottom: 4px; }
+    .staff-dashboard-content .monitor-text-container { min-height: 44px; padding: 8px 12px; }
 
     .staff-dashboard-content > section[aria-label="Recent transactions"] {
         flex: 1 1 auto;
@@ -864,13 +864,13 @@
     .staff-dashboard-content .staff-heading h1 { margin-bottom: 2px; font-size: 21px; }
     .staff-dashboard-content .staff-heading .welcome-label { margin-bottom: 2px; }
     .staff-dashboard-content .staff-heading .page-subtitle { font-size: 12px; }
-    .staff-dashboard-content .monitor-card { height: 175px !important; padding: 9px 12px 15px; }
+    .staff-dashboard-content .monitor-card { height: 190px !important; padding: 9px 12px 15px; }
     .staff-dashboard-content .monitor-icon { width: 32px; height: 32px; }
     .staff-dashboard-content .monitor-top { margin-bottom: 3px; }
-    .staff-dashboard-content .monitor-label,
-    .staff-dashboard-content .reading-description { margin-bottom: 3px; }
+    .staff-dashboard-content .monitor-label { margin-bottom: 3px; }
+    .staff-dashboard-content .reading-description { min-height: 18px; margin-bottom: 3px; }
     .staff-dashboard-content .reading-value { font-size: 22px; }
-    .staff-dashboard-content .measurement-note { padding: 3px 7px; }
+    .staff-dashboard-content .monitor-text-container { min-height: 34px; padding: 4px 7px; font-size: 11px; }
     .staff-dashboard-content > section[aria-label="Recent transactions"] { margin-top: 0 !important; }
     .staff-dashboard-content .staff-panel { padding: 6px 10px; }
     .staff-dashboard-content .staff-panel-heading { margin-bottom: 3px; }

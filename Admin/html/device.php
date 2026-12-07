@@ -22,7 +22,7 @@ $currentPage = 'Device Monitoring';
     <link rel="icon" type="image/jpeg" href="../../business_adds/blogo.jpg">
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
     <script src="../../assets/js/chart-loader.js" defer></script>
-    <script src="../js/feeder.js?v=20261201" defer></script>
+    <script src="../js/feeder.js?v=20261208" defer></script>
 </head>
 <body class="top-nav-page">
     <?php require '../../global/top-navbar.php'; ?>

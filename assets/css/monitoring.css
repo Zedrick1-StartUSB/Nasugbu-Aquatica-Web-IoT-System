@@ -269,6 +269,22 @@
     color: var(--brand-muted);
 }
 
+.monitor-text-container {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 14px 15px;
+    border: 1px solid #102a4c;
+    border-radius: 10px;
+    background: #102a4c;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
 .measurement-note {
     border-color: var(--brand-border);
     border-radius: 12px;
