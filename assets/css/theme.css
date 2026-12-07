@@ -22,3 +22,59 @@
     --monitor-humidity: #3b82f6;
     --monitor-temperature: #eab308;
 }
+
+/* Shared Aquatica styling for Bootstrap dialogs across admin and staff pages. */
+.modal-content {
+    overflow: hidden;
+    border: 1px solid var(--brand-border);
+    border-radius: 14px;
+    background: var(--brand-surface);
+    box-shadow: 0 24px 70px rgba(7, 27, 58, 0.24);
+}
+
+.modal-header {
+    border-bottom-color: var(--brand-border);
+    background: #0b1f3a;
+    color: #ffffff;
+}
+
+.modal-header .modal-title,
+.modal-header h2,
+.modal-header h5 {
+    color: #ffffff;
+}
+
+.modal-header .welcome-label {
+    color: #93c5fd;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: .85;
+}
+
+.modal-header .btn-close:hover,
+.modal-header .btn-close:focus {
+    opacity: 1;
+}
+
+.modal-body {
+    background: var(--brand-surface);
+    color: var(--brand-dark);
+}
+
+.modal-footer {
+    border-top-color: var(--brand-border);
+    background: var(--brand-warm-light);
+}
+
+.modal-content .form-control,
+.modal-content .form-select {
+    border-color: var(--brand-border);
+}
+
+.modal-content .form-control:focus,
+.modal-content .form-select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 .2rem var(--brand-primary-soft);
+}

@@ -25,7 +25,6 @@ $currentPage = 'Dashboard';
     <?php require '../../global/top-navbar.php'; ?>
 
     <div class="dashboard">
-<<<<<<< HEAD
         <aside class="sidebar">
             <a class="brand" href="staff.php"><span class="brand-logo">A</span><span>Aquatica</span></a>
             <p class="menu-title">MAIN MENU</p>
@@ -100,11 +99,6 @@ $currentPage = 'Dashboard';
                         <div class="measurement-note"><span class="measurement-note-icon" aria-hidden="true">&#8596;</span><span><small>Example range</small><strong>24 &ndash; 28 &#176;C</strong></span></div>
                     </article>
                 </div>
-=======
-        <main class="main-content staff-content">
-            <section id="live-monitoring" aria-label="Live monitoring">
-                <?php require '../../global/monitoring-panel.php'; ?>
->>>>>>> a27fa58722c018d71a364b327cbbe896fe500d9b
             </section>
 
             <section class="row g-3 mt-4" aria-label="Recent transactions">

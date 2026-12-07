@@ -54,6 +54,24 @@
 
 .inv-search { width: 220px; }
 
+.inventory-available-search {
+    width: min(100%, 280px);
+    flex: 0 1 280px;
+}
+
+.inventory-edit-measures > div {
+    min-width: 0;
+}
+
+.inventory-edit-measures .form-control,
+.inventory-edit-measures .form-select {
+    width: 100%;
+    min-width: 0;
+    padding-right: .45rem;
+    padding-left: .55rem;
+    font-size: .9rem;
+}
+
 /* Table tweaks */
 .inv-table { font-size: 13px; color: #495057; margin-bottom: 0; }
 .inv-table thead th {
@@ -69,6 +87,73 @@
 }
 .inv-table tbody td { padding: 13px 14px; vertical-align: middle; }
 .inv-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Keep inventory within the viewport; confine long-list scrolling to its table. */
+.inventory-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.inventory-page .dashboard {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.inventory-page .main-content {
+    display: flex;
+    height: 100vh;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
+
+.inventory-page .main-content > .d-flex,
+.inventory-page .main-content > .row,
+.inventory-page .main-content > .alert {
+    flex: 0 0 auto;
+}
+
+.inventory-page .main-content > .d-flex.mb-4 {
+    margin-bottom: 12px !important;
+}
+
+.inventory-page .main-content > .row.mb-4 {
+    margin-bottom: 12px !important;
+}
+
+.inventory-page .inv-table-card {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.inventory-page .table-responsive {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: auto;
+}
+
+.inventory-page .inv-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.inventory-page .inv-table th,
+.inventory-page .inv-table td {
+    width: 25%;
+    overflow-wrap: anywhere;
+}
+
+.inventory-page .inv-table th:nth-child(2),
+.inventory-page .inv-table td:nth-child(2),
+.inventory-page .inv-table th:nth-child(5),
+.inventory-page .inv-table td:nth-child(5) {
+    text-align: center;
+}
 
 /* Fish avatar chip */
 .fish-chip {
@@ -88,6 +173,19 @@
 .badge-low       { background:#fef3c7; color:#475569; }
 .badge-out       { background:#e2e8f0; color:#475569; }
 
+.inventory-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inventory-status.stock-out { background: #fee2e2; color: #b91c1c; }
+.inventory-status.stock-low { background: #ffedd5; color: #c2410c; }
+.inventory-status.stock-in { background: #dcfce7; color: #15803d; }
+
 /* Table footer */
 .inv-table-footer {
     padding: 10px 20px;
@@ -102,4 +200,61 @@
 @media (max-width: 767px) {
     .inv-search { width: 100%; }
     .inv-table-header { flex-direction: column; align-items: flex-start; }
+    .inventory-available-search { width: 100%; flex-basis: auto; }
+}
+
+@media (max-width: 991px) {
+    .inventory-page .dashboard {
+        height: calc(100vh - 80px);
+        margin-top: 80px;
+        padding-top: 0 !important;
+    }
+
+    .inventory-page .main-content {
+        height: calc(100vh - 80px);
+        padding: 12px 16px !important;
+    }
+
+    .inventory-page .main-content > .d-flex:first-child {
+        margin-bottom: 8px !important;
+    }
+
+    .inventory-page .main-content > .d-flex:nth-child(2) {
+        margin-bottom: 10px !important;
+    }
+
+    .inventory-page .main-content > .row.mb-4 {
+        --bs-gutter-y: .5rem;
+        margin-bottom: 10px !important;
+    }
+
+    .inventory-page .inv-stat-card {
+        padding: 10px 12px;
+    }
+
+    .inventory-page .inv-stat-card strong {
+        font-size: 18px;
+    }
+
+    .inventory-page .inv-stat-card small {
+        display: none;
+    }
+}
+
+@media (max-height: 700px) {
+    .inventory-page .main-content {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .inventory-page .inv-stat-card {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .inventory-page .inv-stat-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
 }

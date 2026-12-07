@@ -52,6 +52,7 @@ if (!empty($_SESSION['username']) && strtolower((string) ($_SESSION['role'] ?? '
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-login w-100 py-2" id="loginbtn">Log in</button>
+                    <p class="preview-link-wrap"><a class="preview-link" href="../../index.php">View business preview</a></p>
                 </form>
             </div>
 

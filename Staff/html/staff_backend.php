@@ -54,10 +54,12 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
     $inventoryId = filter_var($_POST['inventory_id'] ?? null, FILTER_VALIDATE_INT);
     $quantity = filter_var($_POST['quantity'] ?? null, FILTER_VALIDATE_INT);
     $price = filter_var($_POST['cost_per_piece'] ?? null, FILTER_VALIDATE_FLOAT);
+    $measurement = (string) ($_POST['measurement'] ?? '');
     $imageFile = $_FILES['image'] ?? null;
     $productImage = null;
 
-    if ($inventoryId === false || $inventoryId < 1 || $quantity === false || $quantity < 0 || $price === false || $price < 0) {
+    if ($inventoryId === false || $inventoryId < 1 || $quantity === false || $quantity < 0 || $price === false || $price < 0
+        || !in_array($measurement, ['piece/s', 'packs', 'bundle'], true)) {
         $inventoryError = 'Enter a valid stock quantity and price.';
     } elseif ($imageFile !== null && $imageFile['error'] !== UPLOAD_ERR_NO_FILE) {
         if ($imageFile['error'] !== UPLOAD_ERR_OK || $imageFile['size'] > 5 * 1024 * 1024) {
@@ -79,13 +81,13 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
     if ($inventoryError === '') {
         try {
             if ($productImage === null) {
-                $updateQuery = 'UPDATE inventory_management SET quantity = ?, cost_per_piece = ? WHERE inv_id = ?';
+                $updateQuery = 'UPDATE inventory_management SET quantity = ?, measurement = ?, cost_per_piece = ? WHERE inv_id = ?';
                 $updateStatement = $conn->prepare($updateQuery);
-                $updateStatement->bind_param('idi', $quantity, $price, $inventoryId);
+                $updateStatement->bind_param('isdi', $quantity, $measurement, $price, $inventoryId);
             } else {
-                $updateQuery = 'UPDATE inventory_management SET quantity = ?, cost_per_piece = ?, product_image = ? WHERE inv_id = ?';
+                $updateQuery = 'UPDATE inventory_management SET quantity = ?, measurement = ?, cost_per_piece = ?, product_image = ? WHERE inv_id = ?';
                 $updateStatement = $conn->prepare($updateQuery);
-                $updateStatement->bind_param('idsi', $quantity, $price, $productImage, $inventoryId);
+                $updateStatement->bind_param('isdsi', $quantity, $measurement, $price, $productImage, $inventoryId);
             }
             $updateStatement->execute();
             header('Location: inventory.php?updated=1');
@@ -152,7 +154,7 @@ if ($staffBackendAction === 'inventory' && isset($_GET['deleted'])) {
 }
 
 
-$inventoryQuery = 'SELECT product, cost_per_piece, quantity FROM inventory_management';
+$inventoryQuery = 'SELECT product, cost_per_piece, quantity, measurement FROM inventory_management';
 if ($staffBackendAction === 'transaction') {
     $inventoryQuery .= ' WHERE quantity > 0';
 }
@@ -160,13 +162,13 @@ $inventoryQuery .= ' ORDER BY product';
 $inventoryResult = $conn->query($inventoryQuery);
 
 if ($staffBackendAction === 'inventory') {
-    $manageInventoryQuery = 'SELECT inv_id, product, quantity, cost_per_piece FROM inventory_management ORDER BY product';
+    $manageInventoryQuery = 'SELECT inv_id, product, quantity, measurement, cost_per_piece FROM inventory_management ORDER BY product';
     $manageInventoryResult = $conn->query($manageInventoryQuery);
 }
 
 
 $statsQuery = 'SELECT COUNT(*) AS varieties, COALESCE(SUM(quantity), 0) AS total_stock, '
-    . 'COALESCE(SUM(CASE WHEN quantity <= 10 THEN 1 ELSE 0 END), 0) AS low_stock '
+    . 'COALESCE(SUM(CASE WHEN quantity = 0 THEN 1 ELSE 0 END), 0) AS out_of_stock '
     . 'FROM inventory_management';
 $statsResult = $conn->query($statsQuery);
 $inventoryStats = $statsResult->fetch_assoc();

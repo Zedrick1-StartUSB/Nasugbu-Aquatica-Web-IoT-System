@@ -26,7 +26,7 @@ require '../../Staff/html/staff_backend.php';
     <script src="../../bootstrap_template/js/bootstrap.bundle.min.js" defer></script>
     <script src="../../Staff/js/staff-panels.js" defer></script>
 </head>
-<body class="top-nav-page">
+<body class="top-nav-page inventory-page">
 <?php require '../../global/top-navbar.php'; ?>
 <div class="dashboard">
 
@@ -63,9 +63,6 @@ require '../../Staff/html/staff_backend.php';
             </div>
         </div>
 
-        <?php if ($savedMessage !== ''): ?>
-            <div class="alert alert-success" role="status"><?= htmlspecialchars($savedMessage, ENT_QUOTES, 'UTF-8') ?></div>
-        <?php endif; ?>
         <?php if ($inventoryError !== ''): ?>
             <div class="alert alert-danger" role="alert"><?= htmlspecialchars($inventoryError, ENT_QUOTES, 'UTF-8') ?></div>
         <?php endif; ?>
@@ -76,9 +73,9 @@ require '../../Staff/html/staff_backend.php';
                 <div class="inv-stat-card">
                     <div class="inv-stat-icon green">&#8776;</div>
                     <div>
-                        <p>Fish varieties</p>
+                        <p>Total products</p>
                         <strong><?= (int) $inventoryStats['varieties'] ?></strong>
-                        <small>Product types</small>
+                        <small>Products in inventory</small>
                     </div>
                 </div>
             </div>
@@ -86,9 +83,9 @@ require '../../Staff/html/staff_backend.php';
                 <div class="inv-stat-card">
                     <div class="inv-stat-icon blue">&#9638;</div>
                     <div>
-                        <p>Total fish in stock</p>
+                        <p>Total items</p>
                         <strong><?= (int) $inventoryStats['total_stock'] ?></strong>
-                        <small>Across all varieties</small>
+                        <small>Sum of stock quantities</small>
                     </div>
                 </div>
             </div>
@@ -96,9 +93,9 @@ require '../../Staff/html/staff_backend.php';
                 <div class="inv-stat-card">
                     <div class="inv-stat-icon yellow">&#9888;</div>
                     <div>
-                        <p>Needs attention</p>
-                        <strong><?= (int) $inventoryStats['low_stock'] ?></strong>
-                        <small>Low stock variety</small>
+                        <p>Out of stock</p>
+                        <strong><?= (int) $inventoryStats['out_of_stock'] ?></strong>
+                        <small>Products with zero stock</small>
                     </div>  
                 </div>
             </div>
@@ -116,6 +113,11 @@ require '../../Staff/html/staff_backend.php';
                     </div>
                     <p>Current fish stock and pricing for Nasugbu Aquatica</p>
                 </div>
+                <div class="inventory-available-search">
+                    <label class="visually-hidden" for="available-products-search">Search available products</label>
+                    <input type="search" class="form-control form-control-sm" id="available-products-search"
+                        placeholder="Search products..." autocomplete="off">
+                </div>
             </div>
 
             <!-- Table -->
@@ -125,25 +127,27 @@ require '../../Staff/html/staff_backend.php';
                         <tr>
                             <th scope="col">Product</th>
                             <th scope="col">Stock quantity</th>
+                            <th scope="col">Measurement</th>
                             <th scope="col">Price each</th>
                             <th scope="col">Status</th>
                         </tr>
                     </thead>
                     <tbody id="inventory-rows">
                         <?php if ($inventoryResult->num_rows === 0): ?>
-                            <tr data-search-empty><td colspan="4" class="text-center text-muted py-4">No inventory items found.</td></tr>
+                            <tr><td colspan="5" class="text-center text-muted py-4">No inventory items found.</td></tr>
                         <?php else: ?>
                             <?php while ($item = $inventoryResult->fetch_assoc()): ?>
                                 <?php $quantity = (int) $item['quantity']; ?>
                                 <tr data-search-item>
                                     <td><?= htmlspecialchars($item['product'], ENT_QUOTES, 'UTF-8') ?></td>
                                     <td><?= $quantity ?></td>
+                                    <td><?= htmlspecialchars((string) $item['measurement'], ENT_QUOTES, 'UTF-8') ?></td>
                                     <td>₱<?= number_format((float) $item['cost_per_piece'], 2) ?></td>
-                                    <td><?= $quantity <= 10 ? 'Low stock' : 'In stock' ?></td>
+                                    <td><span class="inventory-status <?= $quantity === 0 ? 'stock-out' : ($quantity <= 5 ? 'stock-low' : 'stock-in') ?>"><?= $quantity === 0 ? 'Out of stock' : ($quantity <= 5 ? 'Low stock' : 'In stock') ?></span></td>
                                 </tr>
                             <?php endwhile; ?>
-                            <tr data-search-empty hidden><td colspan="4" class="text-center text-muted py-4">No matching products found.</td></tr>
                         <?php endif; ?>
+                        <tr id="available-products-empty" hidden><td colspan="5" class="text-center text-muted py-4">No matching products found.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -164,28 +168,28 @@ require '../../Staff/html/staff_backend.php';
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <label for="inventory-search-input" class="form-label small fw-semibold">Find a product</label>
-                <div class="d-flex gap-2 mb-3">
-                    <input type="search" class="form-control" id="inventory-search-input" placeholder="Search by fish name">
-                    <button class="btn btn-outline-success" type="button" id="inventory-search-btn">Search</button>
-                </div>
+                <label class="visually-hidden" for="inventory-search-input">Search inventory products</label>
+                <input type="search" class="form-control form-control-sm mb-3" id="inventory-search-input"
+                    placeholder="Search products..." autocomplete="off">
                 <div class="table-responsive">
                     <table class="table table-sm system-data-table align-middle mb-0">
-                        <thead><tr><th scope="col">Product name</th><th scope="col">Quantity</th><th scope="col" class="text-end">Action</th></tr></thead>
+                        <thead><tr><th scope="col">Product name</th><th scope="col">Quantity</th><th scope="col">Measurement</th><th scope="col" class="text-end">Action</th></tr></thead>
                         <tbody id="manage-inventory-rows">
                             <?php if ($manageInventoryResult === null || $manageInventoryResult->num_rows === 0): ?>
-                                <tr><td colspan="3" class="text-center text-muted py-4">No inventory items found.</td></tr>
+                                <tr><td colspan="4" class="text-center text-muted py-4">No inventory items found.</td></tr>
                             <?php else: ?>
                                 <?php while ($manageItem = $manageInventoryResult->fetch_assoc()): ?>
                                     <tr data-manage-inventory-item>
                                         <td><?= htmlspecialchars($manageItem['product'], ENT_QUOTES, 'UTF-8') ?></td>
                                         <td><?= (int) $manageItem['quantity'] ?></td>
+                                        <td><?= htmlspecialchars((string) $manageItem['measurement'], ENT_QUOTES, 'UTF-8') ?></td>
                                         <td class="text-end">
                                             <div class="d-inline-flex align-items-center gap-2">
                                                 <button type="button" class="btn btn-outline-success btn-sm" data-edit-inventory
                                                     data-id="<?= (int) $manageItem['inv_id'] ?>"
                                                     data-product="<?= htmlspecialchars($manageItem['product'], ENT_QUOTES, 'UTF-8') ?>"
                                                     data-quantity="<?= (int) $manageItem['quantity'] ?>"
+                                                    data-measurement="<?= htmlspecialchars((string) $manageItem['measurement'], ENT_QUOTES, 'UTF-8') ?>"
                                                     data-price="<?= (float) $manageItem['cost_per_piece'] ?>">Update</button>
                                                 <form method="post" action="inventory.php" onsubmit="return confirmInventoryDelete();">
                                                     <input type="hidden" name="inventory_id" value="<?= (int) $manageItem['inv_id'] ?>">
@@ -195,7 +199,7 @@ require '../../Staff/html/staff_backend.php';
                                         </td>
                                     </tr>
                                 <?php endwhile; ?>
-                                <tr id="manage-inventory-empty" hidden><td colspan="3" class="text-center text-muted py-4">No matching products found.</td></tr>
+                                <tr id="manage-inventory-empty" hidden><td colspan="4" class="text-center text-muted py-4">No matching products found.</td></tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -221,12 +225,20 @@ require '../../Staff/html/staff_backend.php';
                         <label for="edit-item-name" class="form-label small fw-semibold">Product name</label>
                         <input type="text" class="form-control" id="edit-item-name" readonly>
                     </div>
-                    <div class="row g-3">
-                        <div class="col-sm-6">
+                    <div class="row g-2 inventory-edit-measures">
+                        <div class="col-12 col-sm-4">
                             <label for="edit-item-stock" class="form-label small fw-semibold">Stock quantity</label>
                             <input type="number" class="form-control" id="edit-item-stock" name="quantity" min="0" step="1" required>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-12 col-sm-4">
+                            <label for="edit-item-measurement" class="form-label small fw-semibold">Measurement</label>
+                            <select class="form-select" id="edit-item-measurement" name="measurement" required>
+                                <option value="piece/s">piece/s</option>
+                                <option value="packs">packs</option>
+                                <option value="bundle">bundle</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-4">
                             <label for="edit-item-price" class="form-label small fw-semibold">Price each</label>
                             <input type="number" class="form-control" id="edit-item-price" name="cost_per_piece" min="0" step="0.01" required>
                         </div>
@@ -315,9 +327,24 @@ function filterManageInventory() {
     if (manageInventoryEmpty) manageInventoryEmpty.hidden = shownCount > 0;
 }
 
-document.getElementById('inventory-search-btn').addEventListener('click', filterManageInventory);
-inventorySearchInput.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') filterManageInventory();
+inventorySearchInput.addEventListener('input', filterManageInventory);
+
+const availableProductsSearch = document.getElementById('available-products-search');
+const availableProductRows = document.querySelectorAll('#inventory-rows [data-search-item]');
+const availableProductsEmpty = document.getElementById('available-products-empty');
+
+availableProductsSearch.addEventListener('input', function () {
+    const searchText = availableProductsSearch.value.trim().toLocaleLowerCase();
+    let shownCount = 0;
+
+    availableProductRows.forEach(function (row) {
+        const productName = row.cells[0].textContent.toLocaleLowerCase();
+        const matches = productName.includes(searchText);
+        row.hidden = !matches;
+        if (matches) shownCount += 1;
+    });
+
+    availableProductsEmpty.hidden = searchText === '' || shownCount > 0;
 });
 
 document.querySelectorAll('[data-edit-inventory]').forEach(function (button) {
@@ -325,6 +352,7 @@ document.querySelectorAll('[data-edit-inventory]').forEach(function (button) {
         document.getElementById('edit-item-id').value = button.dataset.id;
         document.getElementById('edit-item-name').value = button.dataset.product;
         document.getElementById('edit-item-stock').value = button.dataset.quantity;
+        document.getElementById('edit-item-measurement').value = button.dataset.measurement;
         document.getElementById('edit-item-price').value = button.dataset.price;
 
         const manageModal = document.getElementById('inventory-modal');

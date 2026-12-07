@@ -1,8 +1,8 @@
 <header class="device-header">
     <div>
-        <p class="welcome-label">LIVE DEVICE MONITORING</p>
+        <p class="welcome-label">DEVICE STATUS</p>
         <h1>Water monitoring</h1>
-        <p class="page-subtitle">Live readings and history from the aquarium sensors.</p>
+        <p class="page-subtitle">Live sensor readings and feeding controls.</p>
     </div>
     <div class="device-status status-offline" id="device-status" aria-live="polite">
         <span aria-hidden="true"></span>
@@ -82,7 +82,6 @@
     <div class="charts-heading">
         <div>
             <h2 id="history-heading">Sensor history</h2>
-            <p>Bucketed readings; missing sensor data appears as a gap.</p>
         </div>
         <label for="history-range">Time range</label>
         <select id="history-range" class="form-select" aria-label="Chart time range">

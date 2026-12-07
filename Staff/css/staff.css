@@ -334,13 +334,9 @@
     display: block;
 }
 
-<<<<<<< HEAD
 .catalog-card-art img { object-fit: contain; }
 
 .catalog-image-placeholder { background: linear-gradient(135deg, #e0f5f2, #e5f3fb); }
-=======
-.catalog-image-placeholder { background: linear-gradient(135deg, #dbeafe, #f8fafc); }
->>>>>>> a27fa58722c018d71a364b327cbbe896fe500d9b
 
 .catalog-fish-mark {
     z-index: 1;

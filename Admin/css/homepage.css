@@ -45,15 +45,8 @@ body {
     table-layout: fixed;
 }
 
-.table.system-inventory-table th:nth-child(1),
-.table.system-inventory-table td:nth-child(1) { width: 40%; }
-
-.table.system-inventory-table th:nth-child(2),
-.table.system-inventory-table td:nth-child(2),
-.table.system-inventory-table th:nth-child(3),
-.table.system-inventory-table td:nth-child(3),
-.table.system-inventory-table th:nth-child(4),
-.table.system-inventory-table td:nth-child(4) { width: 20%; }
+.table.system-inventory-table th,
+.table.system-inventory-table td { width: 20%; }
 
 .dashboard {
     width: 100%;
