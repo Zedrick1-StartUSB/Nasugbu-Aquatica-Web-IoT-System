@@ -1,9 +1,9 @@
 <?php
 
-$hostname = "localhost";
-$username = "root";
-$password = "";
-$dbname = "nasugbu_aquatica";
+$hostname = 'localhost';
+$username = 'u778979584_aquatica';
+$password = '2fx4+xuUs;';
+$dbname = 'u778979584_aquatica';
 
 $conn = new mysqli($hostname, $username, $password, $dbname);
 
