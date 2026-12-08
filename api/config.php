@@ -5,9 +5,9 @@ date_default_timezone_set('Asia/Manila');
 const API_KEY = 'aquatica123';
 
 $hostname = 'localhost';
-$username = 'root';
-$password = '';
-$dbname = 'nasugbu_aquatica';
+$username = 'u778979584_aquatica';
+$password = '2fx4+xuUs;';
+$dbname = 'u778979584_aquatica';
 
 try {
     $pdo = new PDO(
