@@ -37,7 +37,7 @@ require 'staff_backend.php';
             <div>
                 <strong>Inventory products</strong>
                 <br>
-                <small><span data-results-count><?= $catalogResult ? $catalogResult->num_rows : 0 ?></span> items available</small>
+                <small><span data-results-count><?= $catalogResult !== null ? count($catalogResult) : 0 ?></span> items available</small>
             </div>
             <div class="input-group catalog-search">
                 <span class="input-group-text" aria-hidden="true">&#8982;</span>
@@ -47,7 +47,7 @@ require 'staff_backend.php';
         </div>
 
         <section class="row g-3 catalog-grid" id="catalog-list" aria-label="Fish catalog items">
-            <?php if ($catalogResult === null || $catalogResult->num_rows === 0): ?>
+            <?php if ($catalogResult === null || $catalogResult === []): ?>
                 <div class="col-12">
                     <div class="catalog-empty">
                         <strong>No products in inventory</strong>
@@ -55,7 +55,7 @@ require 'staff_backend.php';
                     </div>
                 </div>
             <?php else: ?>
-                <?php while ($fish = $catalogResult->fetch_assoc()): ?>
+                <?php foreach ($catalogResult as $fish): ?>
                     <?php
                     $productName = (string) ($fish['product'] ?? '');
                     $imageInfo = isset($fish['product_image']) && $fish['product_image'] !== ''
@@ -86,7 +86,7 @@ require 'staff_backend.php';
                             </div>
                         </article>
                     </div>
-                <?php endwhile; ?>
+                <?php endforeach; ?>
                 <div class="col-12" data-search-empty hidden>
                     <div class="catalog-empty">
                         <strong>No matching products found</strong>

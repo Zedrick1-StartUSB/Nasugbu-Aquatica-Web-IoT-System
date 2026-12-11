@@ -1,7 +1,8 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 
-$row = $pdo->query(
+$row = $dbConnection->query(
     'SELECT temperature, humidity, created_at FROM sensor_readings ORDER BY id DESC LIMIT 1'
 )->fetch();
 

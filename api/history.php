@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     json_response(array('ok' => false, 'message' => 'GET required'), 405);
@@ -25,7 +26,7 @@ $startTime = $firstBucket * $bucketSeconds;
 $endTime = ($lastBucket + 1) * $bucketSeconds;
 
 try {
-    $historyQuery = $pdo->prepare(
+    $historyQuery = $dbConnection->prepare(
         'SELECT FLOOR(UNIX_TIMESTAMP(created_at) / ?) AS bucket,
                 AVG(temperature) AS temperature,
                 AVG(humidity) AS humidity,
@@ -57,7 +58,7 @@ try {
         );
     }
 
-    $statsQuery = $pdo->prepare(
+    $statsQuery = $dbConnection->prepare(
         'SELECT MIN(temperature) AS temperature_min, AVG(temperature) AS temperature_avg, MAX(temperature) AS temperature_max,
                 MIN(humidity) AS humidity_min, AVG(humidity) AS humidity_avg, MAX(humidity) AS humidity_max,
                 MIN(ph) AS ph_min, AVG(ph) AS ph_avg, MAX(ph) AS ph_max

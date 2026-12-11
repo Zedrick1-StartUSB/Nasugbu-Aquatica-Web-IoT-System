@@ -70,12 +70,11 @@ $currentPage = 'Billing';
                                     <div class="col-sm-9">
                                         <label class="form-label small" for="item-product-<?= $index ?>">Product</label>
                                         <select class="form-select" id="item-product-<?= $index ?>" name="items[<?= $index ?>][product]" required>
-                                            <option value="" disabled <?= empty($item['product']) ? 'selected' : '' ?>><?= $inventoryResult->num_rows === 0 ? 'No product, please add stock' : 'Select a product' ?></option>
-                                            <?php if ($inventoryResult->num_rows > 0): ?>
-                                                <?php $inventoryResult->data_seek(0); ?>
-                                                <?php while ($product = $inventoryResult->fetch_assoc()): ?>
+                                            <option value="" disabled <?= empty($item['product']) ? 'selected' : '' ?>><?= $inventoryResult === [] ? 'No product, please add stock' : 'Select a product' ?></option>
+                                            <?php if ($inventoryResult !== []): ?>
+                                                <?php foreach ($inventoryResult as $product): ?>
                                                     <option value="<?= htmlspecialchars($product['product'], ENT_QUOTES, 'UTF-8') ?>" data-price="<?= (float) $product['cost_per_piece'] ?>" <?= ($item['product'] ?? '') === $product['product'] ? 'selected' : '' ?>><?= htmlspecialchars($product['product'], ENT_QUOTES, 'UTF-8') ?> — &#8369;<?= number_format((float) $product['cost_per_piece'], 2) ?> (<?= (int) $product['quantity'] ?> available)</option>
-                                                <?php endwhile; ?>
+                                                <?php endforeach; ?>
                                             <?php endif; ?>
                                         </select>
                                     </div>
@@ -132,8 +131,8 @@ $currentPage = 'Billing';
                         <table class="table transaction-logs-table system-data-table align-middle mb-0">
                             <thead><tr><th scope="col">Transaction ID</th><th scope="col">Customer</th><th scope="col">Products and quantities</th><th scope="col">Total quantity</th><th scope="col">Total paid</th></tr></thead>
                             <tbody>
-                                <?php if ($transactionLogsResult !== null && $transactionLogsResult->num_rows > 0): ?>
-                                    <?php while ($transactionLog = $transactionLogsResult->fetch_assoc()): ?>
+                                <?php if ($transactionLogsResult !== null && $transactionLogsResult !== []): ?>
+                                    <?php foreach ($transactionLogsResult as $transactionLog): ?>
                                         <?php $boughtProducts = json_decode($transactionLog['product_bought'], true); ?>
                                         <tr>
                                             <td><?= htmlspecialchars((string) $transactionLog['transaction_id'], ENT_QUOTES, 'UTF-8') ?></td>
@@ -154,7 +153,7 @@ $currentPage = 'Billing';
                                             <td><?= (int) $transactionLog['total_quantity'] ?></td>
                                             <td>&#8369;<?= number_format((float) $transactionLog['total_paid'], 2) ?></td>
                                         </tr>
-                                    <?php endwhile; ?>
+                                    <?php endforeach; ?>
                                 <?php else: ?>
                                     <tr><td colspan="5"><div class="transaction-logs-empty"><span aria-hidden="true">&#8644;</span><strong>No transaction logs available</strong><small>Completed transactions will appear here.</small></div></td></tr>
                                 <?php endif; ?>

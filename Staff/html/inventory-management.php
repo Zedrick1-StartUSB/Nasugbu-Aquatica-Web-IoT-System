@@ -37,7 +37,7 @@ $currentPage = 'Inventory';
                     <div>
                         <h2 id="inventory-list-title">Current inventory</h2>
                         <p>Search by fish name or stock status.</p>
-                        <small class="text-secondary"><?= (int) $inventoryResult->num_rows ?> products</small>
+                        <small class="text-secondary"><?= count($inventoryResult) ?> products</small>
                     </div>
                     <div class="input-group inventory-search">
                         <input class="form-control" type="search" placeholder="Search inventory" aria-label="Search inventory" data-search-for="staff-inventory-rows">
@@ -54,10 +54,10 @@ $currentPage = 'Inventory';
                             </tr>
                         </thead>
                         <tbody id="staff-inventory-rows">
-                            <?php if ($inventoryResult->num_rows === 0): ?>
+                            <?php if ($inventoryResult === []): ?>
                                 <tr data-search-empty><td colspan="4" class="text-center text-muted py-4">No inventory items found.</td></tr>
                             <?php else: ?>
-                                <?php while ($item = $inventoryResult->fetch_assoc()): ?>
+                                <?php foreach ($inventoryResult as $item): ?>
                                     <?php $quantity = (int) $item['quantity']; ?>
                                     <tr data-search-item>
                                         <td class="inventory-item-name"><?= htmlspecialchars($item['product'], ENT_QUOTES, 'UTF-8') ?></td>
@@ -65,7 +65,7 @@ $currentPage = 'Inventory';
                                         <td>&#8369;<?= number_format((float) $item['cost_per_piece'], 2) ?></td>
                                         <td><span class="inventory-stock-badge <?= $quantity <= 10 ? 'low' : '' ?>"><?= $quantity <= 10 ? 'Low stock' : 'In stock' ?></span></td>
                                     </tr>
-                                <?php endwhile; ?>
+                                <?php endforeach; ?>
                                 <tr data-search-empty hidden><td colspan="4" class="text-center text-muted py-4">No matching inventory items found.</td></tr>
                             <?php endif; ?>
                         </tbody>

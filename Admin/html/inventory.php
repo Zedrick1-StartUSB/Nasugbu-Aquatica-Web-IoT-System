@@ -133,10 +133,10 @@ require '../../Staff/html/staff_backend.php';
                         </tr>
                     </thead>
                     <tbody id="inventory-rows">
-                        <?php if ($inventoryResult->num_rows === 0): ?>
+                        <?php if ($inventoryResult === []): ?>
                             <tr><td colspan="5" class="text-center text-muted py-4">No inventory items found.</td></tr>
                         <?php else: ?>
-                            <?php while ($item = $inventoryResult->fetch_assoc()): ?>
+                            <?php foreach ($inventoryResult as $item): ?>
                                 <?php $quantity = (int) $item['quantity']; ?>
                                 <tr data-search-item>
                                     <td><?= htmlspecialchars($item['product'], ENT_QUOTES, 'UTF-8') ?></td>
@@ -145,7 +145,7 @@ require '../../Staff/html/staff_backend.php';
                                     <td>₱<?= number_format((float) $item['cost_per_piece'], 2) ?></td>
                                     <td><span class="inventory-status <?= $quantity === 0 ? 'stock-out' : ($quantity <= 5 ? 'stock-low' : 'stock-in') ?>"><?= $quantity === 0 ? 'Out of stock' : ($quantity <= 5 ? 'Low stock' : 'In stock') ?></span></td>
                                 </tr>
-                            <?php endwhile; ?>
+                            <?php endforeach; ?>
                         <?php endif; ?>
                         <tr id="available-products-empty" hidden><td colspan="5" class="text-center text-muted py-4">No matching products found.</td></tr>
                     </tbody>
@@ -175,10 +175,10 @@ require '../../Staff/html/staff_backend.php';
                     <table class="table table-sm system-data-table align-middle mb-0">
                         <thead><tr><th scope="col">Product name</th><th scope="col">Quantity</th><th scope="col">Measurement</th><th scope="col" class="text-end">Action</th></tr></thead>
                         <tbody id="manage-inventory-rows">
-                            <?php if ($manageInventoryResult === null || $manageInventoryResult->num_rows === 0): ?>
+                            <?php if ($manageInventoryResult === null || $manageInventoryResult === []): ?>
                                 <tr><td colspan="4" class="text-center text-muted py-4">No inventory items found.</td></tr>
                             <?php else: ?>
-                                <?php while ($manageItem = $manageInventoryResult->fetch_assoc()): ?>
+                                <?php foreach ($manageInventoryResult as $manageItem): ?>
                                     <tr data-manage-inventory-item>
                                         <td><?= htmlspecialchars($manageItem['product'], ENT_QUOTES, 'UTF-8') ?></td>
                                         <td><?= (int) $manageItem['quantity'] ?></td>
@@ -198,7 +198,7 @@ require '../../Staff/html/staff_backend.php';
                                             </div>
                                         </td>
                                     </tr>
-                                <?php endwhile; ?>
+                                <?php endforeach; ?>
                                 <tr id="manage-inventory-empty" hidden><td colspan="4" class="text-center text-muted py-4">No matching products found.</td></tr>
                             <?php endif; ?>
                         </tbody>

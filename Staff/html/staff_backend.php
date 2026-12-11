@@ -10,7 +10,8 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     header('Location: ../../login_page/html/login.php');
     exit('You do not have permission to access this page.');
 }
-require '../../database_conn.php';
+require_once '../../api/config.php';
+$dbConnection = $database->getConnection();
 
 $staffBackendAction = $staffBackendAction ?? '';
 $inventoryResult = null;
@@ -35,15 +36,14 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
     } else {
         try {
             $deleteQuery = 'DELETE FROM inventory_management WHERE inv_id = ?';
-            $deleteStatement = $conn->prepare($deleteQuery);
-            $deleteStatement->bind_param('i', $inventoryId);
-            $deleteStatement->execute();
-            if ($deleteStatement->affected_rows > 0) {
+            $deleteStatement = $dbConnection->prepare($deleteQuery);
+            $deleteStatement->execute([$inventoryId]);
+            if ($deleteStatement->rowCount() > 0) {
                 header('Location: inventory.php?deleted=1');
                 exit;
             }
             $inventoryError = 'The inventory item was not found.';
-        } catch (mysqli_sql_exception $error) {
+        } catch (PDOException $error) {
             $inventoryError = 'The inventory item could not be deleted. Try again.';
         }
     }
@@ -82,17 +82,16 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
         try {
             if ($productImage === null) {
                 $updateQuery = 'UPDATE inventory_management SET quantity = ?, measurement = ?, cost_per_piece = ? WHERE inv_id = ?';
-                $updateStatement = $conn->prepare($updateQuery);
-                $updateStatement->bind_param('isdi', $quantity, $measurement, $price, $inventoryId);
+                $updateStatement = $dbConnection->prepare($updateQuery);
+                $updateStatement->execute([$quantity, $measurement, $price, $inventoryId]);
             } else {
                 $updateQuery = 'UPDATE inventory_management SET quantity = ?, measurement = ?, cost_per_piece = ?, product_image = ? WHERE inv_id = ?';
-                $updateStatement = $conn->prepare($updateQuery);
-                $updateStatement->bind_param('isdsi', $quantity, $measurement, $price, $productImage, $inventoryId);
+                $updateStatement = $dbConnection->prepare($updateQuery);
+                $updateStatement->execute([$quantity, $measurement, $price, $productImage, $inventoryId]);
             }
-            $updateStatement->execute();
             header('Location: inventory.php?updated=1');
             exit;
-        } catch (mysqli_sql_exception $error) {
+        } catch (PDOException $error) {
             $inventoryError = 'The inventory item could not be updated. Try again.';
         }
     }
@@ -132,12 +131,11 @@ if ($staffBackendAction === 'inventory' && $_SERVER['REQUEST_METHOD'] === 'POST'
         if ($inventoryError === '') {
             try {
                 $insertQuery = 'INSERT INTO inventory_management (product, cost_per_piece, quantity, measurement, product_image) VALUES (?, ?, ?, ?, ?)';
-                $insertStatement = $conn->prepare($insertQuery);
-                $insertStatement->bind_param('sdiss', $product, $price, $quantity, $measurement, $productImage);
-                $insertStatement->execute();
+                $insertStatement = $dbConnection->prepare($insertQuery);
+                $insertStatement->execute([$product, $price, $quantity, $measurement, $productImage]);
                 header('Location: inventory.php?added=1');
                 exit;
-            } catch (mysqli_sql_exception $error) {
+            } catch (PDOException $error) {
                 $inventoryError = 'The item could not be added. Check the inventory table and try again.';
             }
         }
@@ -160,31 +158,30 @@ if ($staffBackendAction === 'transaction') {
     $inventoryQuery .= ' WHERE quantity > 0';
 }
 $inventoryQuery .= ' ORDER BY product';
-$inventoryResult = $conn->query($inventoryQuery);
+$inventoryResult = $dbConnection->query($inventoryQuery)->fetchAll();
 
 if ($staffBackendAction === 'inventory') {
     $manageInventoryQuery = 'SELECT inv_id, product, quantity, measurement, cost_per_piece FROM inventory_management ORDER BY product';
-    $manageInventoryResult = $conn->query($manageInventoryQuery);
+    $manageInventoryResult = $dbConnection->query($manageInventoryQuery)->fetchAll();
 }
 
 
 $statsQuery = 'SELECT COUNT(*) AS varieties, COALESCE(SUM(quantity), 0) AS total_stock, '
     . 'COALESCE(SUM(CASE WHEN quantity = 0 THEN 1 ELSE 0 END), 0) AS out_of_stock '
     . 'FROM inventory_management';
-$statsResult = $conn->query($statsQuery);
-$inventoryStats = $statsResult->fetch_assoc();
-$statsResult->free();
+$statsResult = $dbConnection->query($statsQuery);
+$inventoryStats = $statsResult->fetch();
 
 
 if ($staffBackendAction === 'catalog') {
     $catalogQuery = 'SELECT product, product_image FROM inventory_management ORDER BY product';
-    $catalogResult = $conn->query($catalogQuery);
+    $catalogResult = $dbConnection->query($catalogQuery)->fetchAll();
 }
 
 if ($staffBackendAction === 'dashboard') {
     $recentTransactionsQuery = 'SELECT transaction_id, customer, product_bought, total_quantity, total_paid '
         . 'FROM `transaction` ORDER BY transaction_id DESC LIMIT 5';
-    $recentTransactionsResult = $conn->query($recentTransactionsQuery);
+    $recentTransactionsResult = $dbConnection->query($recentTransactionsQuery)->fetchAll();
 }
 
 
@@ -236,15 +233,14 @@ if ($staffBackendAction === 'transaction') {
 
         if ($formError === '') {
             try {
-                $conn->begin_transaction();
+                $dbConnection->beginTransaction();
                 $productQuery = 'SELECT cost_per_piece, quantity FROM inventory_management WHERE product = ? FOR UPDATE';
-                $productStatement = $conn->prepare($productQuery);
+                $productStatement = $dbConnection->prepare($productQuery);
 
                 foreach ($productQuantities as $productName => $itemQuantity) {
-                    $productStatement->bind_param('s', $productName);
-                    $productStatement->execute();
-                    $productData = $productStatement->get_result()->fetch_assoc();
-                    if ($productData === null || (int) $productData['quantity'] < $itemQuantity) {
+                    $productStatement->execute([$productName]);
+                    $productData = $productStatement->fetch();
+                    if ($productData === false || (int) $productData['quantity'] < $itemQuantity) {
                         throw new RuntimeException('Not enough stock is available for ' . $productName . '.');
                     }
                     $totalPaid += (int) $productData['cost_per_piece'] * $itemQuantity;
@@ -254,27 +250,27 @@ if ($staffBackendAction === 'transaction') {
                 $totalQuantityForDatabase = (string) $totalQuantity;
                 if ($transactionNumberValue === null) {
                     $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number, created_at) VALUES (?, ?, ?, ?, NULL, NOW())';
-                    $insertStatement = $conn->prepare($insertQuery);
-                    $insertStatement->bind_param('sssi', $buyerName, $productBought, $totalQuantityForDatabase, $totalPaid);
+                    $insertStatement = $dbConnection->prepare($insertQuery);
+                    $insertStatement->execute([$buyerName, $productBought, $totalQuantityForDatabase, $totalPaid]);
                 } else {
                     $insertQuery = 'INSERT INTO `transaction` (customer, product_bought, total_quantity, total_paid, transaction_number, created_at) VALUES (?, ?, ?, ?, ?, NOW())';
-                    $insertStatement = $conn->prepare($insertQuery);
-                    $insertStatement->bind_param('sssii', $buyerName, $productBought, $totalQuantityForDatabase, $totalPaid, $transactionNumberValue);
+                    $insertStatement = $dbConnection->prepare($insertQuery);
+                    $insertStatement->execute([$buyerName, $productBought, $totalQuantityForDatabase, $totalPaid, $transactionNumberValue]);
                 }
-                $insertStatement->execute();
 
                 $stockUpdateQuery = 'UPDATE inventory_management SET quantity = quantity - ? WHERE product = ?';
-                $stockUpdateStatement = $conn->prepare($stockUpdateQuery);
+                $stockUpdateStatement = $dbConnection->prepare($stockUpdateQuery);
                 foreach ($productQuantities as $productName => $itemQuantity) {
-                    $stockUpdateStatement->bind_param('is', $itemQuantity, $productName);
-                    $stockUpdateStatement->execute();
+                    $stockUpdateStatement->execute([$itemQuantity, $productName]);
                 }
 
-                $conn->commit();
+                $dbConnection->commit();
                 header('Location: transaction.php?saved=1');
                 exit;
             } catch (Throwable $error) {
-                $conn->rollback();
+                if ($dbConnection->inTransaction()) {
+                    $dbConnection->rollBack();
+                }
                 $formError = $error instanceof RuntimeException
                     ? $error->getMessage()
                     : 'The transaction could not be saved. Check the transaction table and try again.';
@@ -284,5 +280,5 @@ if ($staffBackendAction === 'transaction') {
 
     $transactionLogsQuery = 'SELECT transaction_id, customer, product_bought, total_quantity, total_paid '
         . 'FROM `transaction` ORDER BY transaction_id DESC LIMIT 20';
-    $transactionLogsResult = $conn->query($transactionLogsQuery);
+    $transactionLogsResult = $dbConnection->query($transactionLogsQuery)->fetchAll();
 }

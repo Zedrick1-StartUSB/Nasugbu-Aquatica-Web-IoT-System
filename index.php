@@ -1,14 +1,10 @@
 <?php
-require_once __DIR__ . '/database_conn.php';
+require_once __DIR__ . '/api/config.php';
+$dbConnection = $database->getConnection();
 
 $products = [];
-$result = $conn->query('SELECT product, cost_per_piece, quantity, product_image FROM inventory_management WHERE quantity > 0 ORDER BY product');
-if ($result) {
-    while ($row = $result->fetch_assoc()) {
-        $products[] = $row;
-    }
-    $result->free();
-}
+$result = $dbConnection->query('SELECT product, cost_per_piece, quantity, product_image FROM inventory_management WHERE quantity > 0 ORDER BY product');
+$products = $result->fetchAll();
 
 function previewEscape(string $value): string
 {

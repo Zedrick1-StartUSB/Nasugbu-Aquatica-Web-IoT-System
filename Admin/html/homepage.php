@@ -5,8 +5,9 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     header('Location: ../../login_page/html/login.php');
     exit('You do not have permission to access this page.');
 }
-require '../../database_conn.php';
-$salesTotalsResult = $conn->query(
+require_once '../../api/config.php';
+$dbConnection = $database->getConnection();
+$salesTotalsResult = $dbConnection->query(
     'SELECT '
     . 'COALESCE(SUM(CASE WHEN created_at >= DATE_FORMAT(CURDATE(), \'%Y-%m-01\') '
     . 'AND created_at < DATE_ADD(DATE_FORMAT(CURDATE(), \'%Y-%m-01\'), INTERVAL 1 MONTH) '
@@ -18,7 +19,7 @@ $salesTotalsResult = $conn->query(
     . 'THEN total_paid ELSE 0 END), 0) AS today_total '
     . 'FROM `transaction` WHERE created_at IS NOT NULL'
 );
-$salesTotals = $salesTotalsResult->fetch_assoc();
+$salesTotals = $salesTotalsResult->fetch();
 $role = 'admin';
 $currentPage = 'Dashboard';
 ?>

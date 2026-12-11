@@ -4,23 +4,55 @@ date_default_timezone_set('Asia/Manila');
 
 const API_KEY = 'aquatica123';
 
-$hostname = 'localhost';
-$username = 'u778979584_aquatica';
-$password = '2fx4+xuUs;';
-$dbname = 'u778979584_aquatica';
+final class Database
+{
+    private static ?self $instance = null;
+    private PDO $connection;
+
+    private function __construct()
+    {
+        //Deployment Connection Hostinger Database Credentials
+        $hostname = 'localhost';
+        $username = 'u778979584_aquatica';
+        $password = '2fx4+xuUs;';
+        $dbname = 'u778979584_aquatica';
+
+        //Localhost connection
+        // $hostname = 'localhost';
+        // $username = 'root';
+        // $password = '';
+        // $dbname = 'nasugbu_aquatica';
+
+        $this->connection = new PDO(
+            "mysql:host={$hostname};dbname={$dbname};charset=utf8mb4",
+            $username,
+            $password,
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]
+        );
+        $this->connection->exec("SET time_zone = '+08:00'");
+    }
+
+    public static function getInstance(): self
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
+
+    public function getConnection(): PDO
+    {
+        return $this->connection;
+    }
+}
 
 try {
-    $pdo = new PDO(
-        "mysql:host={$hostname};dbname={$dbname};charset=utf8mb4",
-        $username,
-        $password,
-        array(
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        )
-    );
-    $pdo->exec("SET time_zone = '+08:00'");
+    $database = Database::getInstance();
 } catch (PDOException $error) {
     http_response_code(500);
     exit('Database connection failed.');

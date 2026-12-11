@@ -5,20 +5,18 @@ if (empty($_SESSION['username']) || strtolower((string) ($_SESSION['role'] ?? ''
     exit('You do not have permission to view account details.');
 }
 
-require_once '../../database_conn.php';
+require_once '../../api/config.php';
+$dbConnection = $database->getConnection();
 if (empty($_SESSION['accounts_csrf'])) {
     $_SESSION['accounts_csrf'] = bin2hex(random_bytes(32));
 }
-$accountsResult = $conn->query('SELECT id, username, role FROM users ORDER BY id ASC');
-$accountsError = $accountsResult === false ? 'Account details could not be loaded.' : '';
-$accounts = [];
+$accountsResult = $dbConnection->query('SELECT id, username, role FROM users ORDER BY id ASC');
+$accountsError = '';
+$accounts = $accountsResult->fetchAll();
 $adminCount = 0;
-if ($accountsResult !== false) {
-    while ($account = $accountsResult->fetch_assoc()) {
-        $accounts[] = $account;
-        if (strtolower((string) $account['role']) === 'admin') {
-            $adminCount++;
-        }
+foreach ($accounts as $account) {
+    if (strtolower((string) $account['role']) === 'admin') {
+        $adminCount++;
     }
 }
 ?>

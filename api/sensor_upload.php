@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 require_api_key();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -29,13 +30,13 @@ if ($values['temperature'] === null && $values['humidity'] === null && $values['
     exit('No valid sensor values');
 }
 
-$insert = $pdo->prepare(
+$insert = $dbConnection->prepare(
     'INSERT INTO sensor_readings (temperature, humidity, ph) VALUES (?, ?, ?)'
 );
 $insert->execute(array($values['temperature'], $values['humidity'], $values['ph']));
 
 if (random_int(1, 1000) === 1) {
-    $cleanup = $pdo->prepare(
+    $cleanup = $dbConnection->prepare(
         'DELETE FROM sensor_readings WHERE created_at < DATE_SUB(NOW(), INTERVAL 7 DAY)'
     );
     $cleanup->execute();

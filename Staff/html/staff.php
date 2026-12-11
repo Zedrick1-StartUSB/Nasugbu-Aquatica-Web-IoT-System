@@ -112,8 +112,8 @@ $currentPage = 'Dashboard';
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php if (isset($recentTransactionsResult) && $recentTransactionsResult->num_rows > 0): ?>
-                                        <?php while ($recentTransaction = $recentTransactionsResult->fetch_assoc()): ?>
+                                    <?php if (isset($recentTransactionsResult) && $recentTransactionsResult !== []): ?>
+                                        <?php foreach ($recentTransactionsResult as $recentTransaction): ?>
                                             <?php $dashboardProducts = json_decode($recentTransaction['product_bought'], true); ?>
                                             <tr>
                                                 <td><?= htmlspecialchars((string) $recentTransaction['transaction_id'], ENT_QUOTES, 'UTF-8') ?></td>
@@ -134,7 +134,7 @@ $currentPage = 'Dashboard';
                                                 <td><?= (int) $recentTransaction['total_quantity'] ?></td>
                                                 <td>&#8369;<?= number_format((float) $recentTransaction['total_paid'], 2) ?></td>
                                             </tr>
-                                        <?php endwhile; ?>
+                                        <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr><td colspan="5" class="text-center text-secondary py-4">No transaction activity to show. Completed transactions will appear here.</td></tr>
                                     <?php endif; ?>

@@ -26,7 +26,8 @@ if ($accountId === false || $accountId === null || $accountId < 1) {
     exit;
 }
 
-require '../../database_conn.php';
+require_once '../../api/config.php';
+$dbConnection = $database->getConnection();
 
 if (isset($_POST['reset_account_password'])) {
     $newPassword = (string) ($_POST['new_password'] ?? '');
@@ -37,9 +38,8 @@ if (isset($_POST['reset_account_password'])) {
     }
 
     $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
-    $resetStatement = $conn->prepare('UPDATE users SET password = ? WHERE id = ?');
-    $resetStatement->bind_param('si', $passwordHash, $accountId);
-    if ($resetStatement->execute() && $resetStatement->affected_rows === 1) {
+    $resetStatement = $dbConnection->prepare('UPDATE users SET password = ? WHERE id = ?');
+    if ($resetStatement->execute([$passwordHash, $accountId]) && $resetStatement->rowCount() === 1) {
         header('Location: ' . $returnTo . '?account_password_reset=1#accountsModal');
         exit;
     }
@@ -48,39 +48,31 @@ if (isset($_POST['reset_account_password'])) {
     exit;
 }
 
-$conn->begin_transaction();
-$adminAccountsResult = $conn->query("SELECT id FROM users WHERE LOWER(role) = 'admin' FOR UPDATE");
-if ($adminAccountsResult === false) {
-    $conn->rollback();
-    header('Location: ' . $returnTo . '?account_error=delete#accountsModal');
-    exit;
-}
-$adminCount = $adminAccountsResult->num_rows;
+$dbConnection->beginTransaction();
+$adminAccountsResult = $dbConnection->query("SELECT id FROM users WHERE LOWER(role) = 'admin' FOR UPDATE");
+$adminCount = count($adminAccountsResult->fetchAll());
 
-$selectedAccountStatement = $conn->prepare('SELECT role FROM users WHERE id = ? FOR UPDATE');
-$selectedAccountStatement->bind_param('i', $accountId);
-$selectedAccountStatement->execute();
-$selectedAccountResult = $selectedAccountStatement->get_result();
-if ($selectedAccountResult->num_rows !== 1) {
-    $conn->rollback();
+$selectedAccountStatement = $dbConnection->prepare('SELECT role FROM users WHERE id = ? FOR UPDATE');
+$selectedAccountStatement->execute([$accountId]);
+$selectedAccount = $selectedAccountStatement->fetch();
+if ($selectedAccount === false) {
+    $dbConnection->rollBack();
     header('Location: ' . $returnTo . '?account_error=invalid#accountsModal');
     exit;
 }
-$selectedAccount = $selectedAccountResult->fetch_assoc();
 if (strtolower((string) $selectedAccount['role']) === 'admin' && $adminCount <= 1) {
-    $conn->rollback();
+    $dbConnection->rollBack();
     header('Location: ' . $returnTo . '?account_error=last_admin#accountsModal');
     exit;
 }
 
-$deleteStatement = $conn->prepare('DELETE FROM users WHERE id = ?');
-$deleteStatement->bind_param('i', $accountId);
-if ($deleteStatement->execute() && $deleteStatement->affected_rows === 1) {
-    $conn->commit();
+$deleteStatement = $dbConnection->prepare('DELETE FROM users WHERE id = ?');
+if ($deleteStatement->execute([$accountId]) && $deleteStatement->rowCount() === 1) {
+    $dbConnection->commit();
     header('Location: ' . $returnTo . '?account_deleted=1#accountsModal');
     exit;
 }
 
-$conn->rollback();
+$dbConnection->rollBack();
 header('Location: ' . $returnTo . '?account_error=delete#accountsModal');
 exit;

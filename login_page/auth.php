@@ -1,5 +1,6 @@
 <?php
-require '../database_conn.php';
+require_once '../api/config.php';
+$dbConnection = $database->getConnection();
 require_once '../global/auth.php';
 $username = trim((string) ($_POST['username'] ?? ''));
 $password = (string) ($_POST['password'] ?? '');
@@ -27,9 +28,8 @@ if ($isSignup) {
     }
 
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-    $statement = $conn->prepare('INSERT INTO users (username, password, role) VALUES (?, ?, ?)');
-    $statement->bind_param('sss', $username, $passwordHash, $role);
-    if (!$statement->execute()) {
+    $statement = $dbConnection->prepare('INSERT INTO users (username, password, role) VALUES (?, ?, ?)');
+    if (!$statement->execute([$username, $passwordHash, $role])) {
         http_response_code(400);
         exit('Could not create account. The username may already be in use.');
     }
@@ -37,10 +37,9 @@ if ($isSignup) {
     exit;
 }
 
-$statement = $conn->prepare('SELECT id, username, password, role FROM users WHERE username = ? ORDER BY id DESC');
-$statement->bind_param('s', $username);
-$statement->execute();
-$users = $statement->get_result()->fetch_all(MYSQLI_ASSOC);
+    $statement = $dbConnection->prepare('SELECT id, username, password, role FROM users WHERE username = ? ORDER BY id DESC');
+    $statement->execute([$username]);
+    $users = $statement->fetchAll();
 $user = null;
 
 foreach ($users as $candidateUser) {

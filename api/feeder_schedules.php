@@ -1,14 +1,15 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 
 function valid_feed_time($value)
 {
     return is_string($value) && preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $value);
 }
 
-function schedule_list($pdo)
+function schedule_list($dbConnection)
 {
-    $rows = $pdo->query(
+    $rows = $dbConnection->query(
         'SELECT id, feed_time, is_enabled FROM feeder_schedules ORDER BY feed_time, id'
     )->fetchAll();
     foreach ($rows as &$row) {
@@ -20,7 +21,7 @@ function schedule_list($pdo)
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    json_response(array('ok' => true, 'schedules' => schedule_list($pdo)));
+    json_response(array('ok' => true, 'schedules' => schedule_list($dbConnection)));
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -34,15 +35,15 @@ try {
         if (!valid_feed_time($time)) {
             json_response(array('ok' => false, 'error' => 'Enter a valid time.'), 400);
         }
-        if ((int) $pdo->query('SELECT COUNT(*) FROM feeder_schedules')->fetchColumn() >= 8) {
+        if ((int) $dbConnection->query('SELECT COUNT(*) FROM feeder_schedules')->fetchColumn() >= 8) {
             json_response(array('ok' => false, 'error' => 'Maximum of 8 alarms reached.'), 409);
         }
-        $duplicate = $pdo->prepare('SELECT id FROM feeder_schedules WHERE feed_time = ? LIMIT 1');
+        $duplicate = $dbConnection->prepare('SELECT id FROM feeder_schedules WHERE feed_time = ? LIMIT 1');
         $duplicate->execute(array($time . ':00'));
         if ($duplicate->fetch()) {
             json_response(array('ok' => false, 'error' => 'An alarm already uses that time.'), 409);
         }
-        $insert = $pdo->prepare(
+        $insert = $dbConnection->prepare(
             'INSERT INTO feeder_schedules (feed_time) VALUES (?)'
         );
         $insert->execute(array($time . ':00'));
@@ -51,7 +52,7 @@ try {
         if ($id === false || $id < 1) {
             json_response(array('ok' => false, 'error' => 'Invalid alarm id.'), 400);
         }
-        $toggle = $pdo->prepare(
+        $toggle = $dbConnection->prepare(
             'UPDATE feeder_schedules SET is_enabled = IF(is_enabled = 1, 0, 1) WHERE id = ?'
         );
         $toggle->execute(array($id));
@@ -60,7 +61,7 @@ try {
         if ($id === false || $id < 1) {
             json_response(array('ok' => false, 'error' => 'Invalid alarm id.'), 400);
         }
-        $delete = $pdo->prepare('DELETE FROM feeder_schedules WHERE id = ?');
+        $delete = $dbConnection->prepare('DELETE FROM feeder_schedules WHERE id = ?');
         $delete->execute(array($id));
     } else {
         json_response(array('ok' => false, 'error' => 'Unknown action.'), 400);
@@ -69,4 +70,4 @@ try {
     json_response(array('ok' => false, 'error' => 'Could not update alarms.'), 500);
 }
 
-json_response(array('ok' => true, 'schedules' => schedule_list($pdo)));
+json_response(array('ok' => true, 'schedules' => schedule_list($dbConnection)));

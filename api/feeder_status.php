@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 
 $online = false;
 try {
-    $heartbeat = $pdo->prepare(
+    $heartbeat = $dbConnection->prepare(
         'SELECT last_seen FROM device_heartbeat WHERE device_name = ? LIMIT 1'
     );
     $heartbeat->execute(array('ESP32'));
@@ -11,42 +12,42 @@ try {
     if ($lastHeartbeat !== false) {
         $online = strtotime($lastHeartbeat) >= time() - 5;
     } else {
-        $latestReading = $pdo->query(
+        $latestReading = $dbConnection->query(
             'SELECT created_at FROM sensor_readings ORDER BY id DESC LIMIT 1'
         )->fetchColumn();
         $online = $latestReading !== false && strtotime($latestReading) >= time() - 5;
     }
 } catch (PDOException $error) {
     error_log('Feeder/device status lookup failed: ' . $error->getMessage());
-    $latestReading = $pdo->query(
+    $latestReading = $dbConnection->query(
         'SELECT created_at FROM sensor_readings ORDER BY id DESC LIMIT 1'
     )->fetchColumn();
     $online = $latestReading !== false && strtotime($latestReading) >= time() - 5;
 }
 
-$pending = $pdo->query("SELECT id FROM feeder_commands WHERE status = 'pending' LIMIT 1")->fetch();
-$sent = $pdo->query("SELECT id FROM feeder_commands WHERE status = 'sent' LIMIT 1")->fetch();
+$pending = $dbConnection->query("SELECT id FROM feeder_commands WHERE status = 'pending' LIMIT 1")->fetch();
+$sent = $dbConnection->query("SELECT id FROM feeder_commands WHERE status = 'sent' LIMIT 1")->fetch();
 $state = $sent ? 'feeding' : ($pending ? 'waiting' : 'idle');
 
-$lastFed = $pdo->query(
+$lastFed = $dbConnection->query(
     "SELECT done_at, source FROM feeder_commands
      WHERE status = 'done' ORDER BY done_at DESC, id DESC LIMIT 1"
 )->fetch();
 
-$next = $pdo->query(
+$next = $dbConnection->query(
     "SELECT DATE_FORMAT(feed_time, '%H:%i') AS feed_time
      FROM feeder_schedules
      WHERE is_enabled = 1 AND feed_time >= CURTIME()
      ORDER BY feed_time LIMIT 1"
 )->fetchColumn();
 if (!$next) {
-    $next = $pdo->query(
+    $next = $dbConnection->query(
         "SELECT DATE_FORMAT(feed_time, '%H:%i') AS feed_time
          FROM feeder_schedules WHERE is_enabled = 1 ORDER BY feed_time LIMIT 1"
     )->fetchColumn();
 }
 
-$history = $pdo->query(
+$history = $dbConnection->query(
     "SELECT id, source, status, created_at, done_at
      FROM feeder_commands ORDER BY created_at DESC, id DESC LIMIT 5"
 )->fetchAll();

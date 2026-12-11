@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 require_api_key();
 
 $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : false;
@@ -8,7 +9,7 @@ if ($id === false || $id < 1) {
     exit('Invalid id');
 }
 
-$update = $pdo->prepare(
+$update = $dbConnection->prepare(
     "UPDATE feeder_commands
      SET status = 'done', done_at = NOW()
      WHERE id = ? AND status = 'sent'"

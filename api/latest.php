@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . '/config.php';
+$dbConnection = $database->getConnection();
 
 try {
-    $row = $pdo->query(
+    $row = $dbConnection->query(
         "SELECT
             (SELECT temperature FROM sensor_readings WHERE temperature IS NOT NULL ORDER BY created_at DESC, id DESC LIMIT 1) AS temperature,
             (SELECT TIMESTAMPDIFF(SECOND, created_at, NOW()) FROM sensor_readings WHERE temperature IS NOT NULL ORDER BY created_at DESC, id DESC LIMIT 1) AS temperature_age,
@@ -19,7 +20,7 @@ try {
 
     $heartbeat = null;
     try {
-        $heartbeatQuery = $pdo->prepare(
+        $heartbeatQuery = $dbConnection->prepare(
             'SELECT last_seen, TIMESTAMPDIFF(SECOND, last_seen, NOW()) AS age_seconds
              FROM device_heartbeat WHERE device_name = ? LIMIT 1'
         );
