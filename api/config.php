@@ -12,16 +12,16 @@ final class Database
     private function __construct()
     {
         //Deployment Connection Hostinger Database Credentials
-        $hostname = 'localhost';
-        $username = 'u778979584_aquatica';
-        $password = '2fx4+xuUs;';
-        $dbname = 'u778979584_aquatica';
-
-        //Localhost connection
         // $hostname = 'localhost';
-        // $username = 'root';
-        // $password = '';
-        // $dbname = 'nasugbu_aquatica';
+        // $username = 'u778979584_aquatica';
+        // $password = '2fx4+xuUs;';
+        // $dbname = 'u778979584_aquatica';
+
+        // Localhost connection
+        $hostname = 'localhost';
+        $username = 'root';
+        $password = '';
+        $dbname = 'nasugbu_aquatica';
 
         $this->connection = new PDO(
             "mysql:host={$hostname};dbname={$dbname};charset=utf8mb4",

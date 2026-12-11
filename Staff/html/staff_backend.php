@@ -278,7 +278,7 @@ if ($staffBackendAction === 'transaction') {
         }
     }
 
-    $transactionLogsQuery = 'SELECT transaction_id, customer, product_bought, total_quantity, total_paid '
+    $transactionLogsQuery = 'SELECT transaction_id, transaction_number, customer, product_bought, total_quantity, total_paid '
         . 'FROM `transaction` ORDER BY transaction_id DESC LIMIT 20';
     $transactionLogsResult = $dbConnection->query($transactionLogsQuery)->fetchAll();
 }

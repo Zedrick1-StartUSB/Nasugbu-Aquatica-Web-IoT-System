@@ -129,7 +129,7 @@ $currentPage = 'Billing';
                 <div class="modal-body">
                     <div class="table-responsive">
                         <table class="table transaction-logs-table system-data-table align-middle mb-0">
-                            <thead><tr><th scope="col">Transaction ID</th><th scope="col">Customer</th><th scope="col">Products and quantities</th><th scope="col">Total quantity</th><th scope="col">Total paid</th></tr></thead>
+                            <thead><tr><th scope="col">Transaction ID</th><th scope="col">Customer</th><th scope="col">Products and quantities</th><th scope="col">Total quantity</th><th scope="col">Total paid</th><th scope="col">Receipt</th></tr></thead>
                             <tbody>
                                 <?php if ($transactionLogsResult !== null && $transactionLogsResult !== []): ?>
                                     <?php foreach ($transactionLogsResult as $transactionLog): ?>
@@ -152,10 +152,13 @@ $currentPage = 'Billing';
                                             </td>
                                             <td><?= (int) $transactionLog['total_quantity'] ?></td>
                                             <td>&#8369;<?= number_format((float) $transactionLog['total_paid'], 2) ?></td>
+                                            <td>
+                                                <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#receipt-modal-<?= (int) $transactionLog['transaction_id'] ?>">View</button>
+                                            </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="5"><div class="transaction-logs-empty"><span aria-hidden="true">&#8644;</span><strong>No transaction logs available</strong><small>Completed transactions will appear here.</small></div></td></tr>
+                                    <tr><td colspan="6"><div class="transaction-logs-empty"><span aria-hidden="true">&#8644;</span><strong>No transaction logs available</strong><small>Completed transactions will appear here.</small></div></td></tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>
@@ -165,6 +168,48 @@ $currentPage = 'Billing';
             </div>
         </div>
     </div>
+    <?php if ($transactionLogsResult !== null): ?>
+        <?php foreach ($transactionLogsResult as $transactionLog): ?>
+            <?php $receiptProducts = json_decode($transactionLog['product_bought'], true); ?>
+            <div class="modal fade receipt-modal" id="receipt-modal-<?= (int) $transactionLog['transaction_id'] ?>" tabindex="-1" aria-labelledby="receipt-title-<?= (int) $transactionLog['transaction_id'] ?>" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content transaction-logs-modal">
+                        <div class="modal-header">
+                            <div><p class="welcome-label mb-1">TRANSACTION RECEIPT</p><h2 class="modal-title" id="receipt-title-<?= (int) $transactionLog['transaction_id'] ?>">Transaction #<?= (int) $transactionLog['transaction_id'] ?></h2></div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <dl class="bill-customer-details">
+                                <div><dt>Transaction number</dt><dd><?= htmlspecialchars((string) (($transactionLog['transaction_number'] ?? '') ?: $transactionLog['transaction_id']), ENT_QUOTES, 'UTF-8') ?></dd></div>
+                                <div><dt>Customer</dt><dd><?= htmlspecialchars((string) $transactionLog['customer'], ENT_QUOTES, 'UTF-8') ?></dd></div>
+                                <div><dt>Mode of payment</dt><dd>&#8212;</dd></div>
+                            </dl>
+                            <div class="table-responsive">
+                                <table class="table transaction-logs-table system-data-table align-middle mb-0">
+                                    <thead><tr><th scope="col">Product</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
+                                    <tbody>
+                                        <?php if (is_array($receiptProducts) && $receiptProducts !== []): ?>
+                                            <?php foreach ($receiptProducts as $productName => $receiptProduct): ?>
+                                                <?php
+                                                $receiptProductName = is_array($receiptProduct) ? ($receiptProduct['product'] ?? $productName) : $productName;
+                                                $receiptQuantity = is_array($receiptProduct) ? ($receiptProduct['quantity'] ?? 0) : $receiptProduct;
+                                                ?>
+                                                <tr><td><?= htmlspecialchars((string) $receiptProductName, ENT_QUOTES, 'UTF-8') ?></td><td><?= (int) $receiptQuantity ?></td><td>&#8212;</td></tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr><td colspan="3" class="text-center text-muted py-3">No items recorded.</td></tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="bill-total-row"><span>Total</span><strong>&#8369;<?= number_format((float) $transactionLog['total_paid'], 2) ?></strong></div>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button></div>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
 </body>
 <script>
 document.getElementById('add-transaction-item').addEventListener('click', function () {
@@ -231,6 +276,22 @@ document.getElementById('buyer-name').addEventListener('input', updateBillPrevie
 document.getElementById('payment-method').addEventListener('change', updateBillPreview);
 document.getElementById('transaction-number').addEventListener('input', updateBillPreview);
 document.getElementById('view-bill-button').addEventListener('click', updateBillPreview);
+document.querySelectorAll('.receipt-modal').forEach(function (receiptModal) {
+    receiptModal.addEventListener('show.bs.modal', function () {
+        receiptModal.style.zIndex = '1065';
+    });
+    receiptModal.addEventListener('shown.bs.modal', function () {
+        const backdrops = document.querySelectorAll('.modal-backdrop');
+        const topBackdrop = backdrops[backdrops.length - 1];
+        if (topBackdrop) topBackdrop.style.zIndex = '1060';
+    });
+    receiptModal.addEventListener('hidden.bs.modal', function () {
+        receiptModal.style.removeProperty('z-index');
+        document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+            backdrop.style.removeProperty('z-index');
+        });
+    });
+});
 updateBillPreview();
 </script>
 </html>
